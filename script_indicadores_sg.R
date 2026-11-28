@@ -1002,6 +1002,31 @@ message("Gráficos salvos em ./img/ (9 gráficos semanais + 1 por faixa etária)
 message("Indicadores 1, 2, 3 e 4 sem gráfico semanal de %: são medidas de período (não semanais por definição) - o gráfico 'amostras_semanais.png' mostra a série bruta que alimenta 2/3/4.")
 
 # ..........................................................................................
+#   7b. EXPORTA SÉRIES SEMANAIS COMO CSV PARA O PAINEL INTERATIVO (OJS)
+# ..........................................................................................
+# Usa write_csv (separador vírgula, decimal ponto) em vez de write_csv2
+# (separador ponto-e-vírgula) para facilitar a leitura no JavaScript.
+# Converte colunas de fator (SE ordenado por ordenar_se) para caractere.
+csv_serie_ojs <- function(df, caminho) {
+  df |>
+    dplyr::mutate(dplyr::across(where(is.factor), as.character)) |>
+    readr::write_csv(caminho)
+}
+
+csv_serie_ojs(series_semanais$amostras,     "./dados/serie_amostras.csv")
+csv_serie_ojs(series_semanais$indicador_5,  "./dados/serie_ind05.csv")
+csv_serie_ojs(series_semanais$indicador_6,  "./dados/serie_ind06.csv")
+csv_serie_ojs(series_semanais$indicador_7,  "./dados/serie_ind07.csv")
+csv_serie_ojs(series_semanais$indicador_8,  "./dados/serie_ind08.csv")
+csv_serie_ojs(series_semanais$indicador_9,  "./dados/serie_ind09.csv")
+csv_serie_ojs(series_semanais$indicador_11, "./dados/serie_ind11.csv")
+csv_serie_ojs(series_semanais$indicador_14, "./dados/serie_ind14.csv")
+if (!is.null(series_semanais$indicador_10)) {
+  csv_serie_ojs(series_semanais$indicador_10, "./dados/serie_ind10.csv")
+}
+message("Series semanais exportadas para dados/ (separador virgula, para OJS).")
+
+# ..........................................................................................
 #         ---- 8. CIRCULAÇÃO VIRAL - SOMENTE VÍRUS EFETIVAMENTE ENCONTRADOS ----
 # ..........................................................................................
 #
@@ -1212,6 +1237,22 @@ ggsave("./img/circulacao_viral_especifica_faixa.png", grafico_virus_faixa_etaria
        width = 10, height = 6, dpi = 150)
 
 message("Gráfico de vírus específicos por faixa etária (% empilhado) salvo em ./img/circulacao_viral_especifica_faixa.png")
+
+# --- Dados por unidade sentinela para o painel interativo (OJS) ---
+# virus_base tem COD_UNID, SE_PRISINT (character), faixa_etaria, virus, n_casos
+virus_base |>
+  dplyr::filter(!is.na(SE_PRISINT)) |>
+  dplyr::group_by(COD_UNID, SE_PRISINT, virus) |>
+  dplyr::summarise(n_casos = sum(n_casos), .groups = "drop") |>
+  readr::write_csv("./dados/virus_semanal_unidade.csv")
+
+virus_base |>
+  dplyr::filter(!is.na(faixa_etaria)) |>
+  dplyr::group_by(COD_UNID, faixa_etaria, virus) |>
+  dplyr::summarise(n_casos = sum(n_casos), .groups = "drop") |>
+  readr::write_csv("./dados/virus_faixa_unidade.csv")
+
+message("Dados virais por unidade exportados para dados/ (virus_semanal_unidade.csv, virus_faixa_unidade.csv).")
 
 # ..........................................................................................
 #   9. GRÁFICOS DE VELOCÍMETRO (GAUGE) - ESTILO DO CADERNO DE ANÁLISE

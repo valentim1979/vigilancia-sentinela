@@ -4,143 +4,221 @@ title: "Indicadores da NT nº 9/2025-2026"
 
 {{< include _atualizacao.qmd >}}
 
-
 ```{r}
 #| label: setup
+#| include: false
 library(dplyr)
 library(readr)
-library(gt)
 
-ler_indicador <- function(arquivo) {
-  caminho <- file.path("dados", arquivo)
-  if (!file.exists(caminho)) return(NULL)
-  readr::read_csv2(caminho, show_col_types = FALSE)
+ler_pv <- function(f) {
+  p <- file.path("dados", f)
+  if (!file.exists(p)) return(list())
+  read_csv2(p, show_col_types = FALSE)
+}
+ler_vg <- function(f) {
+  p <- file.path("dados", f)
+  if (!file.exists(p)) return(list())
+  read_csv(p, show_col_types = FALSE)
 }
 
-# Troca o código CNES pelo nome da unidade sentinela, nas tabelas.
-# [Inferência] Nomes conforme a Tabela 1 da NT9 (RS 15 - Maringá/Sarandi).
-nomes_unidades <- c(
-  "6986609" = "UPA Zona Sul (Maringá)",
-  "7023049" = "UPA Sarandi (Sarandi)"
+ojs_define(
+  ind1_ojs   = ler_pv("indicador_01.csv"),
+  ind2_ojs   = ler_pv("indicador_02.csv"),
+  ind3_ojs   = ler_pv("indicador_03.csv"),
+  ind4_ojs   = ler_pv("indicador_04.csv"),
+  ind5_ojs   = ler_pv("indicador_05.csv"),
+  ind6_ojs   = ler_pv("indicador_06.csv"),
+  ind7_ojs   = ler_pv("indicador_07.csv"),
+  ind8_ojs   = ler_pv("indicador_08.csv"),
+  ind9_ojs   = ler_pv("indicador_09.csv"),
+  ind10_ojs  = ler_pv("indicador_10.csv"),
+  ind11_ojs  = ler_pv("indicador_11.csv"),
+  ind14_ojs  = ler_pv("indicador_14.csv"),
+  s_amostras = ler_vg("serie_amostras.csv"),
+  s_ind05    = ler_vg("serie_ind05.csv"),
+  s_ind06    = ler_vg("serie_ind06.csv"),
+  s_ind07    = ler_vg("serie_ind07.csv"),
+  s_ind08    = ler_vg("serie_ind08.csv"),
+  s_ind09    = ler_vg("serie_ind09.csv"),
+  s_ind10    = ler_vg("serie_ind10.csv"),
+  s_ind11    = ler_vg("serie_ind11.csv"),
+  s_ind14    = ler_vg("serie_ind14.csv")
 )
+```
 
-renomear_unidade <- function(df) {
-  if ("COD_UNID" %in% names(df)) {
-    codigo <- as.character(df$COD_UNID)
-    df$COD_UNID <- ifelse(codigo %in% names(nomes_unidades),
-                           nomes_unidades[codigo], codigo)
-  }
-  df
+```{ojs}
+//| label: ojs-core
+//| include: false
+import * as Plot from "@observablehq/plot"
+
+nomesUnidades = ({
+  "6986609": "UPA Zona Sul (Maringá)",
+  "7023049": "UPA Sarandi (Sarandi)"
+})
+
+coresClass = ({
+  "Meta Atingida":          "#2e7d32",
+  "Dentro do recomendado":  "#2e7d32",
+  "Baixo Desempenho":       "#f9a825",
+  "Baixíssimo Desempenho":  "#ef6c00",
+  "Silencioso":             "#c62828",
+  "Abaixo do recomendado":  "#ef6c00",
+  "Acima do recomendado":   "#1565c0"
+})
+
+coresUnidades = ["#0057A3", "#7FB3E6"]
+
+seKey = se => { const w = +String(se).slice(0,2), y = +String(se).slice(2,6); return y*100+w; }
+seLabel = k => `SE ${String(k%100).padStart(2,'0')}/${Math.floor(k/100)}`
+
+function safeRows(d) {
+  if (!d || typeof d !== 'object' || Array.isArray(d)) return [];
+  const ks = Object.keys(d);
+  if (!ks.length || !d[ks[0]]?.length) return [];
+  const n = d[ks[0]].length;
+  return Array.from({length: n}, (_, i) => Object.fromEntries(ks.map(k => [k, d[k][i]])));
 }
 
-# Troca os nomes técnicos de coluna (os mesmos usados no script R) pelo
-# termo que a fórmula do indicador usa (ex.: "Nº de SE" em vez de
-# "se_periodo"), para ler sem precisar saber o código. Colunas não
-# listadas aqui mantêm o nome original.
-rotulos_colunas <- c(
-  COD_UNID                    = "Unidade sentinela",
-  se_com_agregado              = "Nº de SE com agregado enviado",
-  indicador_1_pct              = "Indicador 1 (%)",
-  se_com_coleta                = "Nº de SE com coleta de amostras",
-  se_periodo                   = "Nº de SE no período",
-  indicador_2_pct                = "Indicador 2 (%)",
-  classificacao                   = "Classificação",
-  total_amostras                   = "Total de amostras coletadas",
-  indicador_3_media                 = "Média de amostras por SE",
-  se_dentro_4a20                     = "Nº de SE com 4 a 20 amostras",
-  pct_se_4a20                         = "% de SE com 4 a 20 amostras",
-  indicador_4_pct                      = "Indicador 4 (%)",
-  total_registros                       = "Total de registros",
-  atende_definicao                       = "Registros que atendem à definição de caso",
-  indicador_5_pct                         = "Indicador 5 (%)",
-  pct_raca                                 = "% Raça/Cor preenchida",
-  pct_escolaridade                          = "% Escolaridade preenchida",
-  pct_antiviral                              = "% Uso de antiviral preenchido",
-  indicador_6_media                           = "Indicador 6 (%)",
-  amostras_enviadas                            = "Amostras enviadas",
-  processadas_pcr                               = "Processadas por RT-PCR",
-  indicador_7_pct                                = "Indicador 7 (%)",
-  alerta_desperdicio_amostra                      = "Alerta de desperdício (< 95%)",
-  total_processadas                                = "Total processadas",
-  ate_10_dias                                       = "Resultado em até 10 dias",
-  indicador_8_pct                                    = "Indicador 8 (%)",
-  encerrados_60d                                      = "Encerrados em até 60 dias",
-  indicador_9_pct                                      = "Indicador 9 (%)",
-  total_testados                                        = "Total testados",
-  positivos                                              = "Positivos",
-  indicador_11_pct                                        = "Indicador 11 (%)",
-  atendimentos_sg                                         = "Atendimentos por SG",
-  consultas_gerais                                        = "Consultas gerais",
-  indicador_10_pct                                        = "Indicador 10 (%)",
-  preenchidos                                              = "Campo preenchido",
-  indicador_14_pct                                          = "Indicador 14 (%)"
-)
-
-renomear_colunas <- function(df) {
-  atuais <- names(df)
-  names(df) <- ifelse(atuais %in% names(rotulos_colunas), rotulos_colunas[atuais], atuais)
-  df
+function addNome(r) {
+  r = {...r, COD_UNID: String(r.COD_UNID)};
+  r.nome_unidade = nomesUnidades[r.COD_UNID] || r.COD_UNID;
+  return r;
 }
 
-# Cores no padrão farol (verde/amarelo/vermelho), igual ao já usado nas
-# apresentações da 15ª RS - aplicado por igualdade de texto, não por
-# posição, então funciona independente da ordem das linhas.
-cores_classificacao <- list(
-  "Meta Atingida"          = "#2e7d32",  # verde
-  "Dentro do recomendado"  = "#2e7d32",  # verde
-  "Baixo Desempenho"       = "#f9a825",  # amarelo
-  "Baixíssimo Desempenho"  = "#ef6c00",  # laranja
-  "Silencioso"             = "#c62828",  # vermelho
-  "Abaixo do recomendado"  = "#ef6c00",  # laranja
-  "Acima do recomendado"   = "#1565c0"   # azul (não é falha, é excesso)
-)
+function filtrarResumo(d) {
+  return safeRows(d).map(addNome)
+    .filter(r => unidadeSel === "all" || r.COD_UNID === unidadeSel);
+}
 
-tabela_indicador <- function(df, titulo = NULL) {
-  if (is.null(df)) {
-    return(gt::gt(data.frame(Aviso = "Dado ainda não gerado - rode o script de indicadores.")))
+function filtrarSerie(d, colSe) {
+  return safeRows(d).map(addNome).filter(r => {
+    if (!r[colSe]) return false;
+    const ok_u = unidadeSel === "all" || r.COD_UNID === unidadeSel;
+    const k = seKey(r[colSe]);
+    return ok_u && k >= seMinSel && k <= seMaxSel;
+  });
+}
+
+function gaugeCard(valAgulha, valTexto, classif, unidade, brks, coresArco) {
+  const cor = coresClass[classif] || "#777";
+  const v = Math.min(100, Math.max(0, +valAgulha || 0));
+  const W=164, H=98, cx=82, cy=93, Ro=70, Ri=46;
+  const B = brks || [0, 20, 80, 100];
+  const C = coresArco || ["#c62828","#f9a825","#2e7d32"];
+
+  function pt(pct, r) {
+    const a = Math.PI*(1 - pct/100);
+    return [cx + r*Math.cos(a), cy - r*Math.sin(a)];
+  }
+  function seg(a, b, fill) {
+    const [x1,y1]=pt(a,Ro), [x2,y2]=pt(b,Ro), [x3,y3]=pt(b,Ri), [x4,y4]=pt(a,Ri);
+    const lg = b-a > 50 ? 1 : 0;
+    return htl.svg`<path d="M${x1},${y1} A${Ro},${Ro},0,${lg},0,${x2},${y2} L${x3},${y3} A${Ri},${Ri},0,${lg},1,${x4},${y4}Z" fill="${fill}" opacity="0.88"/>`;
   }
 
-  df <- renomear_unidade(df)
-  df <- renomear_colunas(df)
+  const ang = Math.PI*(1 - v/100);
+  const [tx,ty] = pt(v, Ro+2);
+  const bx1=cx+5*Math.sin(ang), by1=cy+5*Math.cos(ang);
+  const bx2=cx-5*Math.sin(ang), by2=cy-5*Math.cos(ang);
 
-  tabela <- gt::gt(df) |>
-    gt::tab_header(title = titulo) |>
-    gt::opt_row_striping() |>
-    gt::cols_align(align = "center") |>
-    gt::tab_options(
-      table.font.size = "14px",
-      column_labels.background.color = "#0057A3",
-      column_labels.font.weight = "bold",
-      table.border.top.color = "#0057A3",
-      table.border.bottom.color = "#0057A3"
-    )
+  return htl.html`<div class="gauge-card">
+    ${htl.svg`<svg width="${W}" height="${H}">
+      ${B.slice(0,-1).map((_,i) => seg(B[i], B[i+1], C[i]))}
+      <polygon points="${tx},${ty} ${bx1},${by1} ${bx2},${by2}" fill="${cor}"/>
+      <circle cx="${cx}" cy="${cy}" r="5" fill="white" stroke="${cor}" stroke-width="2"/>
+      <text x="${cx}" y="${cy-18}" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="${cor}">${valTexto}</text>
+    </svg>`}
+    <div class="gauge-unidade">${unidade}</div>
+    <div class="gauge-classif" style="background:${cor}">${classif}</div>
+  </div>`;
+}
 
-  if ("Unidade sentinela" %in% names(df)) {
-    tabela <- tabela |> gt::cols_align(align = "left", columns = "Unidade sentinela")
-  }
+function mostrarGauges(d_ojs, colVal, colClass, opts={}) {
+  const {colTexto, sufixo="%", brks, cores} = opts;
+  const dados = filtrarResumo(d_ojs);
+  if (!dados.length) return htl.html`<p class="aviso-vazio">Dados não disponíveis.</p>`;
+  const ct = colTexto || colVal;
+  return htl.html`<div class="gauge-row">${dados.map(r =>
+    gaugeCard(r[colVal], (+r[ct]).toFixed(1)+sufixo, r[colClass], r.nome_unidade, brks, cores)
+  )}</div>`;
+}
 
-  if ("Classificação" %in% names(df)) {
-    for (valor in unique(df[["Classificação"]])) {
-      cor <- cores_classificacao[[valor]]
-      if (!is.null(cor)) {
-        tabela <- tabela |>
-          gt::tab_style(
-            style = list(gt::cell_fill(color = cor), gt::cell_text(color = "white", weight = "bold")),
-            locations = gt::cells_body(columns = "Classificação", rows = df[["Classificação"]] == valor)
-          )
+function mostrarChart(d_ojs, colSe, colVal, opts={}) {
+  const {meta=80, yLabel="%", yDom=[0,100]} = opts;
+  const dados = filtrarSerie(d_ojs, colSe)
+    .sort((a,b) => seKey(a[colSe]) - seKey(b[colSe]));
+  if (!dados.length) return htl.html`<p class="aviso-vazio">Sem dados para a seleção atual.</p>`;
+
+  const unids = [...new Set(dados.map(d => d.nome_unidade))];
+  const domX = [...new Set(dados.map(d => d[colSe]))].sort((a,b) => seKey(a)-seKey(b));
+
+  return Plot.plot({
+    width: 700, height: 285, marginBottom: 65,
+    x: {label: "Semana epidemiológica", tickRotate: -60, domain: domX},
+    y: {label: yLabel, grid: true, ...(yDom ? {domain: yDom} : {})},
+    color: {legend: true, domain: unids, range: coresUnidades.slice(0, unids.length)},
+    marks: [
+      meta != null ? Plot.ruleY([meta], {stroke:"#888", strokeDasharray:"4,3"}) : null,
+      Plot.line(dados, {x: colSe, y: colVal, stroke: "nome_unidade", strokeWidth: 2}),
+      Plot.dot(dados,  {x: colSe, y: colVal, stroke: "nome_unidade", r: 3, tip: true})
+    ].filter(Boolean)
+  });
+}
+
+function mostrarTabela(d_ojs, colunas) {
+  const dados = filtrarResumo(d_ojs);
+  if (!dados.length) return htl.html`<p class="aviso-vazio">Dados não disponíveis.</p>`;
+  return htl.html`<table class="tabela-ind">
+    <thead><tr>${colunas.map(c => htl.html`<th>${c.label}</th>`)}</tr></thead>
+    <tbody>${dados.map(r => htl.html`<tr>${colunas.map(c => {
+      const v = r[c.col];
+      if (c.col === "classificacao") {
+        const co = coresClass[v] || "#777";
+        return htl.html`<td><span class="badge-class" style="background:${co}">${v ?? "—"}</span></td>`;
       }
-    }
-  }
-
-  tabela
+      return htl.html`<td>${v ?? "—"}</td>`;
+    })}</tr>`)}</tbody>
+  </table>`;
 }
 ```
 
-A classificação de desempenho segue as faixas do Caderno de Análise: **Silencioso** (0%) · **Baixíssimo Desempenho** (1-20%) · **Baixo Desempenho** (21-80%) · **Meta Atingida** (81-100%) — exceto onde indicado de outra forma. O gauge (velocímetro) segue o mesmo padrão visual usado no Caderno de Análise para ilustrar essas faixas, mas aqui a agulha aponta para o valor real de cada unidade sentinela, não é só ilustrativo.
+```{ojs}
+//| label: ojs-filtros
+seMinKey = {
+  const ses = [...new Set(safeRows(s_amostras).map(r=>String(r.SE_COLETA)).filter(Boolean))];
+  return ses.length ? Math.min(...ses.map(seKey)) : 202601;
+}
+seMaxKey = {
+  const ses = [...new Set(safeRows(s_amostras).map(r=>String(r.SE_COLETA)).filter(Boolean))];
+  return ses.length ? Math.max(...ses.map(seKey)) : 202653;
+}
+
+viewof filtros = Inputs.form({
+  unidade: Inputs.select(new Map([
+    ["Todas as unidades", "all"],
+    ["UPA Zona Sul (Maringá)", "6986609"],
+    ["UPA Sarandi (Sarandi)", "7023049"]
+  ]), {label: "Unidade sentinela", value: "all"}),
+  seMin: Inputs.range([seMinKey, seMaxKey], {
+    label: "SE início", step: 1, value: seMinKey, format: seLabel
+  }),
+  seMax: Inputs.range([seMinKey, seMaxKey], {
+    label: "SE fim",   step: 1, value: seMaxKey, format: seLabel
+  })
+})
+
+unidadeSel = filtros.unidade
+seMinSel   = filtros.seMin
+seMaxSel   = filtros.seMax
+```
 
 ::: {.aviso-dado}
-Os Indicadores **1** e **10** vêm da **Ficha de Agregado Semanal** do Sivep-Gripe (atendimentos por SG e consultas gerais por unidade e semana); os demais, da Ficha SG individual. O próprio SIVEP-Gripe também calcula os dois (menu Relatórios > Indicadores) — use esse relatório para conferir os valores deste painel.
+**Filtros acima:** o filtro de **unidade** aplica-se a todos os elementos da página. Os filtros de **SE início/fim** aplicam-se apenas aos gráficos de série temporal — as tabelas e os velocímetros mostram o indicador acumulado para o período completo da base.
 :::
+
+A classificação de desempenho segue as faixas do Caderno de Análise: **Silencioso** (0%) · **Baixíssimo Desempenho** (1–20%) · **Baixo Desempenho** (21–80%) · **Meta Atingida** (81–100%) — exceto onde indicado de outra forma.
+
+---
 
 # Indicadores de Processo
 
@@ -148,51 +226,96 @@ Medem a regularidade da coleta e do envio de amostras pelas unidades sentinelas.
 
 ## Indicador 1 — % de semanas com envio do agregado semanal
 
-**Meta esperada:** ≥ 80% (Meta Atingida). Uma semana conta como enviada quando a unidade registrou o agregado semanal de atendimentos daquela semana no Sivep-Gripe.
+**Meta esperada:** ≥ 80% (Meta Atingida). Uma semana conta como enviada quando a unidade registrou o agregado semanal de atendimentos no Sivep-Gripe.
 
-![](img/gauge_indicador_01.png)
+```{ojs}
+mostrarGauges(ind1_ojs, "indicador_1_pct", "classificacao")
+```
 
-```{r}
-tabela_indicador(ler_indicador("indicador_01.csv"))
+```{ojs}
+mostrarTabela(ind1_ojs, [
+  {col:"nome_unidade",    label:"Unidade sentinela"},
+  {col:"se_com_agregado", label:"SE com agregado"},
+  {col:"se_periodo",      label:"SE no período"},
+  {col:"indicador_1_pct", label:"Indicador 1 (%)"},
+  {col:"classificacao",   label:"Classificação"}
+])
 ```
 
 ## Indicador 2 — % de semanas com coleta de amostras
 
-**Meta esperada:** ≥ 80% (Meta Atingida).
+**Meta esperada:** ≥ 80% (Meta Atingida). Base dos Indicadores 2, 3 e 4: amostras de SG coletadas por semana epidemiológica. A linha tracejada marca a meta da NT9/PR (5 amostras/semana).
 
-![](img/gauge_indicador_02.png)
+```{ojs}
+mostrarGauges(ind2_ojs, "indicador_2_pct", "classificacao")
+```
 
-Base comum aos Indicadores 2, 3 e 4: nº de amostras de SG coletadas por semana epidemiológica, por unidade sentinela.
+```{ojs}
+mostrarChart(s_amostras, "SE_COLETA", "amostras_semana", {meta:5, yLabel:"Nº de amostras", yDom:null})
+```
 
-![](img/amostras_semanais.png)
-
-```{r}
-tabela_indicador(ler_indicador("indicador_02.csv"))
+```{ojs}
+mostrarTabela(ind2_ojs, [
+  {col:"nome_unidade",    label:"Unidade sentinela"},
+  {col:"se_com_coleta",   label:"SE com coleta"},
+  {col:"se_periodo",      label:"SE no período"},
+  {col:"indicador_2_pct", label:"Indicador 2 (%)"},
+  {col:"classificacao",   label:"Classificação"}
+])
 ```
 
 ## Indicador 3 — Média de amostras coletadas por semana
 
-**Meta esperada:** 5 amostras/semana (meta específica da NT9/PR — Tabela 2, "Excelente"). Não é percentual, então não usa a classificação padrão acima; a classificação nacional do Caderno de Análise (Silencioso · Abaixo do recomendado 1-3 · Dentro do recomendado 4-20 · Acima do recomendado 21+) é mais frouxa que a meta do Paraná.
+**Meta esperada:** 5 amostras/semana (meta específica da NT9/PR — Tabela 2, "Excelente"). Não é percentual; a classificação nacional (Silencioso · Abaixo do recomendado 1–3 · Dentro do recomendado 4–20 · Acima do recomendado 21+) é mais frouxa que a meta do Paraná.
 
 ::: {.aviso-dado}
-Este gauge usa uma escala própria, normalizada até 25 amostras/semana (não é %) — a posição da agulha é proporcional a essa escala, mas o número mostrado é o valor real de amostras/semana.
+O velocímetro usa uma escala normalizada até 25 amostras/semana — a posição da agulha é proporcional a essa escala, mas o número exibido é o valor real de amostras/semana.
 :::
 
-![](img/gauge_indicador_03.png)
+```{ojs}
+{
+  const dados = filtrarResumo(ind3_ojs);
+  if (!dados.length) return htl.html`<p class="aviso-vazio">Dados não disponíveis.</p>`;
+  const TETO = 25;
+  return htl.html`<div class="gauge-row">${dados.map(r => gaugeCard(
+    Math.min(100, 100 * r.indicador_3_media / TETO),
+    (+r.indicador_3_media).toFixed(2),
+    r.classificacao, r.nome_unidade,
+    [0, 100*3/TETO, 100*20/TETO, 100],
+    ["#c62828", "#2e7d32", "#1565c0"]
+  ))}</div>`;
+}
+```
 
-```{r}
-tabela_indicador(ler_indicador("indicador_03.csv"))
+```{ojs}
+mostrarTabela(ind3_ojs, [
+  {col:"nome_unidade",       label:"Unidade sentinela"},
+  {col:"total_amostras",     label:"Total de amostras"},
+  {col:"indicador_3_media",  label:"Média amostras/SE"},
+  {col:"se_periodo",         label:"SE no período"},
+  {col:"classificacao",      label:"Classificação"}
+])
 ```
 
 ## Indicador 4 — Homogeneidade de envio de amostras
 
 **Meta esperada:** ≥ 80% (Meta Atingida). Calculado como a média entre o Indicador 2 e o % de semanas com 4 a 20 amostras.
 
-![](img/gauge_indicador_04.png)
-
-```{r}
-tabela_indicador(ler_indicador("indicador_04.csv"))
+```{ojs}
+mostrarGauges(ind4_ojs, "indicador_4_pct", "classificacao")
 ```
+
+```{ojs}
+mostrarTabela(ind4_ojs, [
+  {col:"nome_unidade",    label:"Unidade sentinela"},
+  {col:"se_com_coleta",   label:"SE com coleta"},
+  {col:"pct_se_4a20",     label:"% SE com 4–20 amostras"},
+  {col:"indicador_4_pct", label:"Indicador 4 (%)"},
+  {col:"classificacao",   label:"Classificação"}
+])
+```
+
+---
 
 # Indicadores de Qualidade
 
@@ -202,69 +325,111 @@ Medem a completude e a oportunidade dos dados registrados nas fichas.
 
 **Meta esperada:** ≥ 80% (Meta Atingida). Definição vigente da NT9: infecção respiratória, início ≤10 dias, ≥2 sintomas com ≥1 respiratório.
 
-![](img/gauge_indicador_05.png)
+```{ojs}
+mostrarGauges(ind5_ojs, "indicador_5_pct", "classificacao")
+```
 
-![](img/indicador_05_semanal.png)
+```{ojs}
+mostrarChart(s_ind05, "SE_COLETA", "indicador_5_pct")
+```
 
 ## Indicador 6 — Preenchimento de Raça/Cor, Escolaridade e Uso de Antiviral
 
 **Meta esperada:** ≥ 80% (Meta Atingida). Média do % de preenchimento das 3 variáveis.
 
-![](img/gauge_indicador_06.png)
+```{ojs}
+mostrarGauges(ind6_ojs, "indicador_6_media", "classificacao")
+```
 
-![](img/indicador_06_semanal.png)
+```{ojs}
+mostrarChart(s_ind06, "SE_COLETA", "indicador_6_media")
+```
 
 ## Indicador 7 — % de amostras processadas por RT-PCR
 
-**Meta esperada:** ≥ 80% (Meta Atingida) — mas o Caderno de Análise alerta que valores abaixo de 95% já indicam desperdício de amostra, um critério mais rígido que a meta genérica.
+**Meta esperada:** ≥ 80% (Meta Atingida) — mas o Caderno de Análise alerta que valores abaixo de 95% já indicam desperdício de amostra.
 
-![](img/gauge_indicador_07.png)
+```{ojs}
+mostrarGauges(ind7_ojs, "indicador_7_pct", "classificacao")
+```
 
-![](img/indicador_07_semanal.png)
+```{ojs}
+mostrarChart(s_ind07, "SE_COLETA", "indicador_7_pct")
+```
 
 ## Indicador 8 — % de resultados de RT-PCR em até 10 dias da coleta
 
 **Meta esperada:** ≥ 80% (Meta Atingida).
 
-![](img/gauge_indicador_08.png)
+```{ojs}
+mostrarGauges(ind8_ojs, "indicador_8_pct", "classificacao")
+```
 
-![](img/indicador_08_semanal.png)
+```{ojs}
+mostrarChart(s_ind08, "SE_COLETA", "indicador_8_pct")
+```
 
 ## Indicador 9 — % de casos encerrados em até 60 dias
 
 **Meta esperada:** ≥ 80% (Meta Atingida).
 
 ::: {.aviso-dado}
-As últimas ~8-9 semanas deste gráfico tendem a cair de forma artificial: um caso notificado perto do fim do período analisado ainda não teve tempo de completar os 60 dias, então conta como "não encerrado" mesmo que a unidade feche o caso normalmente depois (censura à direita). Ao ler o gauge/gráfico, desconsidere a queda nas semanas mais recentes se o período analisado terminar perto de hoje.
+As últimas ~8–9 semanas do gráfico tendem a cair artificialmente: um caso notificado perto do fim do período ainda não teve tempo de completar os 60 dias (censura à direita). Desconsidere a queda nas semanas mais recentes.
 :::
 
-![](img/gauge_indicador_09.png)
+```{ojs}
+mostrarGauges(ind9_ojs, "indicador_9_pct", "classificacao")
+```
 
-![](img/indicador_09_semanal.png)
+```{ojs}
+mostrarChart(s_ind09, "SE_PREENC", "indicador_9_pct")
+```
+
+---
 
 # Indicadores de Resultado
 
 ## Indicador 10 — Proporção de atendimentos por SG entre as consultas gerais
 
-**Meta esperada:** não há meta definida na NT9 — descreve quanto da demanda da unidade é por síndrome gripal, por isso não tem gauge. Subidas semana a semana acompanham o aumento da circulação de vírus respiratórios.
+**Meta esperada:** não há meta definida na NT9 — descreve quanto da demanda é por síndrome gripal. Subidas acompanham o aumento da circulação de vírus respiratórios.
 
-![](img/indicador_10_semanal.png)
+```{ojs}
+mostrarChart(s_ind10, "SE_ATEND", "indicador_10_pct", {meta:null, yDom:null})
+```
 
-```{r}
-tabela_indicador(ler_indicador("indicador_10.csv"))
+```{ojs}
+mostrarTabela(ind10_ojs, [
+  {col:"nome_unidade",      label:"Unidade sentinela"},
+  {col:"atendimentos_sg",   label:"Atendimentos SG"},
+  {col:"consultas_gerais",  label:"Consultas gerais"},
+  {col:"indicador_10_pct",  label:"Indicador 10 (%)"}
+])
 ```
 
 ## Indicador 11 — Proporção de positividade dos vírus testados
 
-**Meta esperada:** não há meta definida na NT9 — é um indicador de resultado/vigilância (descreve a circulação viral), não de desempenho da unidade. Por isso não tem gauge — não existe uma faixa "boa" ou "ruim" de positividade.
+**Meta esperada:** não há meta definida — é um indicador de resultado/vigilância. Não existe faixa "boa" ou "ruim" de positividade.
 
-![](img/indicador_11_semanal.png)
+```{ojs}
+mostrarChart(s_ind11, "SE_PRISINT", "indicador_11_pct", {meta:null})
+```
+
+```{ojs}
+mostrarTabela(ind11_ojs, [
+  {col:"nome_unidade",      label:"Unidade sentinela"},
+  {col:"total_testados",    label:"Total testados"},
+  {col:"positivos",         label:"Positivos"},
+  {col:"indicador_11_pct",  label:"Indicador 11 (%)"}
+])
+```
 
 ## Indicadores 12 e 13 — Circulação viral
 
-**Meta esperada:** não se aplica — indicadores descritivos.
+**Meta esperada:** não se aplica — indicadores descritivos de vigilância, não de desempenho.
 
-Circulação viral por semana epidemiológica e por faixa etária. Ver a página **[Circulação viral](circulacao-viral.qmd)** para os gráficos completos, incluindo a versão só com vírus efetivamente identificados (sem "SG não especificado").
+Ver a página **[Circulação viral](circulacao-viral.qmd)** para os gráficos interativos com filtro por unidade sentinela.
+
+---
 
 # Indicador Estadual
 
@@ -272,8 +437,20 @@ Circulação viral por semana epidemiológica e por faixa etária. Ver a página
 
 **Meta esperada:** ≥ 80% (Meta Atingida). Único indicador com fórmula e classificação totalmente descritas na própria NT9 (Anexo 1).
 
-![](img/indicador_14_semanal.png)
+```{ojs}
+mostrarGauges(ind14_ojs, "indicador_14_pct", "classificacao")
+```
 
-```{r}
-tabela_indicador(ler_indicador("indicador_14.csv"))
+```{ojs}
+mostrarChart(s_ind14, "SE_COLETA", "indicador_14_pct")
+```
+
+```{ojs}
+mostrarTabela(ind14_ojs, [
+  {col:"nome_unidade",     label:"Unidade sentinela"},
+  {col:"total_registros",  label:"Total de registros"},
+  {col:"preenchidos",      label:"Preenchidos"},
+  {col:"indicador_14_pct", label:"Indicador 14 (%)"},
+  {col:"classificacao",    label:"Classificação"}
+])
 ```

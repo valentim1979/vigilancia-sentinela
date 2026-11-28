@@ -4,27 +4,222 @@ title: "Circulação viral"
 
 {{< include _atualizacao.qmd >}}
 
+```{r}
+#| label: setup
+#| include: false
+library(readr)
 
-Esta página traz a distribuição dos vírus respiratórios circulantes, em duas versões: a classificação oficial dos Indicadores 12 e 13 da NT9 (que inclui casos ainda não identificados), e uma versão complementar só com os vírus efetivamente encontrados, útil para acompanhar a variação semanal sem a categoria "SG não especificado" dominando a leitura.
+ler_pv <- function(f) {
+  p <- file.path("dados", f)
+  if (!file.exists(p)) return(list())
+  read_csv2(p, show_col_types = FALSE)
+}
+ler_vg <- function(f) {
+  p <- file.path("dados", f)
+  if (!file.exists(p)) return(list())
+  read_csv(p, show_col_types = FALSE)
+}
 
-**Meta esperada:** não se aplica — indicadores descritivos de vigilância, não de desempenho.
+ojs_define(
+  ind12_ojs        = ler_pv("indicador_12.csv"),
+  ind13_ojs        = ler_pv("indicador_13.csv"),
+  virus_semana_ojs = ler_vg("virus_semanal_unidade.csv"),
+  virus_faixa_ojs  = ler_vg("virus_faixa_unidade.csv")
+)
+```
 
-## Indicador 12 — por semana (oficial)
+```{ojs}
+//| label: ojs-core
+//| include: false
+import * as Plot from "@observablehq/plot"
+
+nomesUnidades = ({
+  "6986609": "UPA Zona Sul (Maringá)",
+  "7023049": "UPA Sarandi (Sarandi)"
+})
+
+seKey = se => { const w = +String(se).slice(0,2), y = +String(se).slice(2,6); return y*100+w; }
+seLabel = k => `SE ${String(k%100).padStart(2,'0')}/${Math.floor(k/100)}`
+
+function safeRows(d) {
+  if (!d || typeof d !== 'object' || Array.isArray(d)) return [];
+  const ks = Object.keys(d);
+  if (!ks.length || !d[ks[0]]?.length) return [];
+  const n = d[ks[0]].length;
+  return Array.from({length: n}, (_, i) => Object.fromEntries(ks.map(k => [k, d[k][i]])));
+}
+
+function addNome(r) {
+  r = {...r, COD_UNID: String(r.COD_UNID)};
+  r.nome_unidade = nomesUnidades[r.COD_UNID] || r.COD_UNID;
+  return r;
+}
+
+// Filtra por unidade; agrega n_casos pelas colunas de agrupamento quando "todas"
+function filtrarAgregar(d_ojs, groupCols, colSe) {
+  let linhas = safeRows(d_ojs).map(addNome)
+    .filter(r => unidadeSel === "all" || r.COD_UNID === unidadeSel);
+
+  if (colSe) {
+    linhas = linhas.filter(r => {
+      if (!r[colSe]) return false;
+      const k = seKey(r[colSe]);
+      return k >= seMinSel && k <= seMaxSel;
+    });
+  }
+
+  // Se mais de uma unidade selecionada, agrega por groupCols
+  const keyFn = r => groupCols.map(c => r[c]).join("|||");
+  const groups = {};
+  for (const r of linhas) {
+    const k = keyFn(r);
+    if (!groups[k]) groups[k] = {...r, n_casos: 0};
+    groups[k].n_casos += (r.n_casos || 0);
+  }
+  return Object.values(groups);
+}
+```
+
+```{ojs}
+//| label: ojs-filtros
+seMinKey = {
+  const ses = [...new Set(safeRows(ind12_ojs).map(r=>String(r.SE_PRISINT)).filter(Boolean))];
+  return ses.length ? Math.min(...ses.map(seKey)) : 202601;
+}
+seMaxKey = {
+  const ses = [...new Set(safeRows(ind12_ojs).map(r=>String(r.SE_PRISINT)).filter(Boolean))];
+  return ses.length ? Math.max(...ses.map(seKey)) : 202653;
+}
+
+viewof filtros = Inputs.form({
+  unidade: Inputs.select(new Map([
+    ["Todas as unidades", "all"],
+    ["UPA Zona Sul (Maringá)", "6986609"],
+    ["UPA Sarandi (Sarandi)", "7023049"]
+  ]), {label: "Unidade sentinela", value: "all"}),
+  seMin: Inputs.range([seMinKey, seMaxKey], {
+    label: "SE início", step: 1, value: seMinKey, format: seLabel
+  }),
+  seMax: Inputs.range([seMinKey, seMaxKey], {
+    label: "SE fim",   step: 1, value: seMaxKey, format: seLabel
+  })
+})
+
+unidadeSel = filtros.unidade
+seMinSel   = filtros.seMin
+seMaxSel   = filtros.seMax
+```
+
+Esta página traz a distribuição dos vírus respiratórios circulantes. Use o **filtro de unidade** para ver uma unidade sentinela isolada; os **filtros de SE** recortam o período nos gráficos por semana.
+
+::: {.aviso-dado}
+O filtro de **SE início/fim** aplica-se apenas aos gráficos por semana epidemiológica. Os gráficos por faixa etária usam apenas o filtro de unidade (eles já agregam todo o período).
+:::
+
+---
+
+## Indicador 12 — Circulação viral por semana (classificação oficial)
 
 Classificação final do caso (`CLASSI_FIN`), incluindo "SG não especificado".
 
-![](img/indicador_12_semanal.png)
+```{ojs}
+{
+  const ordemCat = ["COVID-19","Influenza A","Influenza B","Outro vírus respiratório","SG não especificado"];
+  const dados = filtrarAgregar(ind12_ojs, ["SE_PRISINT","categoria_viral"], "SE_PRISINT")
+    .sort((a,b) => seKey(a.SE_PRISINT)-seKey(b.SE_PRISINT));
+  if (!dados.length) return htl.html`<p class="aviso-vazio">Sem dados para a seleção atual.</p>`;
 
-## Indicador 13 — por faixa etária (oficial)
+  const domX = [...new Set(dados.map(d=>d.SE_PRISINT))].sort((a,b)=>seKey(a)-seKey(b));
 
-![](img/indicador_13_faixa.png)
+  return Plot.plot({
+    width: 700, height: 300, marginBottom: 65,
+    x: {label:"SE início dos sintomas", tickRotate:-60, domain:domX},
+    y: {label:"Nº de casos", grid:true},
+    color: {legend:true, domain:ordemCat, scheme:"tableau10"},
+    marks: [
+      Plot.barY(dados, {x:"SE_PRISINT", y:"n_casos", fill:"categoria_viral",
+        order: ordemCat, tip:true})
+    ]
+  });
+}
+```
+
+## Indicador 13 — Circulação viral por faixa etária (classificação oficial)
+
+```{ojs}
+{
+  const ordemFaixa = [
+    "Menor de 1 ano","1 a 4 anos","5 a 11 anos","12 a 19 anos",
+    "20 a 39 anos","40 a 59 anos","60 a 79 anos","80 anos ou mais","Idade ignorada"
+  ];
+  const ordemCat = ["COVID-19","Influenza A","Influenza B","Outro vírus respiratório","SG não especificado"];
+  const dados = filtrarAgregar(ind13_ojs, ["faixa_etaria","categoria_viral"], null);
+  if (!dados.length) return htl.html`<p class="aviso-vazio">Sem dados para a seleção atual.</p>`;
+
+  const domX = ordemFaixa.filter(f => dados.some(d=>d.faixa_etaria===f));
+
+  return Plot.plot({
+    width: 700, height: 320, marginBottom: 30,
+    x: {label:"Faixa etária", domain:domX},
+    y: {label:"Nº de casos", grid:true},
+    color: {legend:true, domain:ordemCat, scheme:"tableau10"},
+    marks: [
+      Plot.barY(dados, {x:"faixa_etaria", y:"n_casos", fill:"categoria_viral",
+        order:ordemCat, tip:true})
+    ]
+  });
+}
+```
+
+---
 
 ## Só vírus identificados — por semana
 
-Abre a categoria "Outro vírus respiratório" nos vírus específicos (VSR, Parainfluenza, Adenovírus, Metapneumovírus, Bocavírus, Rinovírus), usando os campos de RT-PCR e Imunofluorescência da ficha. Exclui "SG não especificado" e "outro agente etiológico" (não necessariamente viral). Um caso pode aparecer em mais de um vírus se houver codetecção.
+Abre a categoria "Outro vírus respiratório" nos vírus específicos (VSR, Parainfluenza, Adenovírus, Metapneumovírus, Bocavírus, Rinovírus), usando os campos de RT-PCR e Imunofluorescência da ficha. Exclui "SG não especificado" e "outro agente etiológico". Um caso pode aparecer em mais de um vírus em caso de codetecção.
 
-![](img/circulacao_viral_especifica.png)
+```{ojs}
+{
+  const dados = filtrarAgregar(virus_semana_ojs, ["SE_PRISINT","virus"], "SE_PRISINT")
+    .sort((a,b) => seKey(a.SE_PRISINT)-seKey(b.SE_PRISINT));
+  if (!dados.length) return htl.html`<p class="aviso-vazio">Sem dados para a seleção atual.</p>`;
+
+  const domX = [...new Set(dados.map(d=>d.SE_PRISINT))].sort((a,b)=>seKey(a)-seKey(b));
+  const virus = [...new Set(dados.map(d=>d.virus))].sort();
+
+  return Plot.plot({
+    width: 700, height: 320, marginBottom: 65,
+    x: {label:"SE início dos sintomas", tickRotate:-60, domain:domX},
+    y: {label:"% das detecções", grid:true},
+    color: {legend:true, domain:virus, scheme:"observable10"},
+    marks: [
+      Plot.barY(dados, {x:"SE_PRISINT", y:"n_casos", fill:"virus", tip:true})
+    ]
+  });
+}
+```
 
 ## Só vírus identificados — por faixa etária
 
-![](img/circulacao_viral_especifica_faixa.png)
+```{ojs}
+{
+  const ordemFaixa = [
+    "Menor de 1 ano","1 a 4 anos","5 a 11 anos","12 a 19 anos",
+    "20 a 39 anos","40 a 59 anos","60 a 79 anos","80 anos ou mais","Idade ignorada"
+  ];
+  const dados = filtrarAgregar(virus_faixa_ojs, ["faixa_etaria","virus"], null);
+  if (!dados.length) return htl.html`<p class="aviso-vazio">Sem dados para a seleção atual.</p>`;
+
+  const domX = ordemFaixa.filter(f => dados.some(d=>d.faixa_etaria===f));
+  const virus = [...new Set(dados.map(d=>d.virus))].sort();
+
+  return Plot.plot({
+    width: 700, height: 320, marginBottom: 30,
+    x: {label:"Faixa etária", domain:domX},
+    y: {label:"Nº de detecções", grid:true},
+    color: {legend:true, domain:virus, scheme:"observable10"},
+    marks: [
+      Plot.barY(dados, {x:"faixa_etaria", y:"n_casos", fill:"virus", tip:true})
+    ]
+  });
+}
+```

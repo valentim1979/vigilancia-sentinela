@@ -1,0 +1,52 @@
+COD_UNID,faixa_etaria,virus,n_casos
+6986609,20 a 39 anos,Influenza A,9
+6986609,20 a 39 anos,Influenza B,9
+6986609,20 a 39 anos,Metapneumovírus,1
+6986609,20 a 39 anos,Rinovírus,23
+6986609,20 a 39 anos,SARS-CoV-2,3
+6986609,20 a 39 anos,VSR,3
+6986609,40 a 59 anos,Influenza A,2
+6986609,40 a 59 anos,Influenza B,3
+6986609,40 a 59 anos,Metapneumovírus,2
+6986609,40 a 59 anos,Rinovírus,6
+6986609,40 a 59 anos,SARS-CoV-2,6
+6986609,40 a 59 anos,VSR,3
+6986609,5 a 19 anos,Influenza A,1
+6986609,5 a 19 anos,Influenza B,6
+6986609,5 a 19 anos,Metapneumovírus,1
+6986609,5 a 19 anos,Rinovírus,4
+6986609,5 a 19 anos,SARS-CoV-2,3
+6986609,60 anos ou mais,Influenza A,1
+6986609,60 anos ou mais,Influenza B,2
+6986609,60 anos ou mais,Metapneumovírus,2
+6986609,60 anos ou mais,Rinovírus,12
+6986609,60 anos ou mais,SARS-CoV-2,3
+6986609,60 anos ou mais,VSR,1
+7023049,1 a 4 anos,Metapneumovírus,1
+7023049,1 a 4 anos,Rinovírus,4
+7023049,1 a 4 anos,VSR,2
+7023049,20 a 39 anos,Influenza A,11
+7023049,20 a 39 anos,Influenza B,7
+7023049,20 a 39 anos,Metapneumovírus,1
+7023049,20 a 39 anos,Rinovírus,24
+7023049,20 a 39 anos,SARS-CoV-2,2
+7023049,20 a 39 anos,VSR,1
+7023049,40 a 59 anos,Adenovírus,1
+7023049,40 a 59 anos,Influenza A,2
+7023049,40 a 59 anos,Influenza B,5
+7023049,40 a 59 anos,Metapneumovírus,4
+7023049,40 a 59 anos,Rinovírus,8
+7023049,40 a 59 anos,SARS-CoV-2,4
+7023049,40 a 59 anos,VSR,4
+7023049,5 a 19 anos,Influenza A,3
+7023049,5 a 19 anos,Influenza B,6
+7023049,5 a 19 anos,Rinovírus,4
+7023049,5 a 19 anos,SARS-CoV-2,1
+7023049,60 anos ou mais,Adenovírus,1
+7023049,60 anos ou mais,Influenza A,3
+7023049,60 anos ou mais,Metapneumovírus,4
+7023049,60 anos ou mais,Rinovírus,3
+7023049,60 anos ou mais,SARS-CoV-2,1
+7023049,Menor de 1 ano,Influenza B,1
+7023049,Menor de 1 ano,Rinovírus,3
+7023049,Menor de 1 ano,VSR,2

@@ -40,3 +40,95 @@
   margin: 0 0 1rem 0;
   font-size: 0.9rem;
 }
+
+/* ---- Painel de filtros OJS ---- */
+.filtros-painel {
+  background: #f0f4f8;
+  border: 1px solid #c5d5e8;
+  border-radius: 8px;
+  padding: 0.9rem 1.2rem 0.6rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  align-items: flex-end;
+}
+
+/* ---- Gauge cards ---- */
+.gauge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 1rem 0;
+}
+
+.gauge-card {
+  text-align: center;
+  display: inline-block;
+  width: 164px;
+  padding: 8px 8px 10px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+}
+
+.gauge-unidade {
+  font-size: 10px;
+  color: #555;
+  margin-top: 3px;
+  word-break: break-word;
+  line-height: 1.3;
+}
+
+.gauge-classif {
+  font-size: 11px;
+  color: white;
+  border-radius: 3px;
+  padding: 2px 7px;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+/* ---- Tabelas de indicadores ---- */
+.tabela-ind {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 0.8rem 0 1.2rem;
+}
+
+.tabela-ind th {
+  background: #0057A3;
+  color: white;
+  font-weight: bold;
+  padding: 6px 10px;
+  text-align: center;
+}
+
+.tabela-ind td {
+  padding: 5px 10px;
+  text-align: center;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.tabela-ind tr:nth-child(even) td {
+  background: #f5f5f5;
+}
+
+.tabela-ind tr td:first-child {
+  text-align: left;
+}
+
+.badge-class {
+  color: white;
+  border-radius: 3px;
+  padding: 2px 7px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.aviso-vazio {
+  color: #888;
+  font-style: italic;
+  font-size: 0.9rem;
+}

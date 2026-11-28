@@ -47,10 +47,10 @@ COD_UNID;SE_PRISINT;categoria_viral;n_casos
 6986609;152026;SG não especificado;2
 6986609;162026;Outro vírus respiratório;1
 6986609;162026;SG não especificado;1
-6986609;172026;Influenza A;2
+6986609;172026;Influenza A;3
 6986609;172026;Influenza B;1
 6986609;172026;Outro vírus respiratório;1
-6986609;172026;SG não especificado;4
+6986609;172026;SG não especificado;3
 6986609;182026;Influenza A;2
 6986609;182026;Influenza B;1
 6986609;182026;Outro vírus respiratório;1
@@ -90,6 +90,31 @@ COD_UNID;SE_PRISINT;categoria_viral;n_casos
 6986609;332026;SG não especificado;2
 6986609;342026;Outro vírus respiratório;1
 6986609;342026;SG não especificado;2
+6986609;352026;Outro vírus respiratório;3
+6986609;352026;SG não especificado;2
+6986609;362026;Outro vírus respiratório;1
+6986609;362026;SG não especificado;3
+6986609;372026;Outro vírus respiratório;1
+6986609;372026;SG não especificado;2
+6986609;382026;Outro vírus respiratório;1
+6986609;382026;SG não especificado;5
+6986609;392026;Outro vírus respiratório;1
+6986609;392026;SG não especificado;3
+6986609;402026;Outro vírus respiratório;2
+6986609;402026;SG não especificado;3
+6986609;412026;Outro vírus respiratório;2
+6986609;412026;SG não especificado;4
+6986609;422026;Outro vírus respiratório;1
+6986609;422026;SG não especificado;1
+6986609;432026;COVID-19;2
+6986609;432026;Outro vírus respiratório;3
+6986609;432026;SG não especificado;4
+6986609;442026;COVID-19;1
+6986609;442026;SG não especificado;4
+6986609;452026;COVID-19;3
+6986609;452026;Outro vírus respiratório;1
+6986609;462026;Outro vírus respiratório;1
+6986609;462026;SG não especificado;1
 7023049;012026;COVID-19;1
 7023049;012026;Influenza A;1
 7023049;012026;Outro vírus respiratório;1
@@ -181,4 +206,24 @@ COD_UNID;SE_PRISINT;categoria_viral;n_casos
 7023049;342026;Outro vírus respiratório;2
 7023049;342026;SG não especificado;4
 7023049;352026;Outro vírus respiratório;2
-7023049;352026;SG não especificado;2
+7023049;352026;SG não especificado;3
+7023049;362026;Influenza B;1
+7023049;362026;Outro vírus respiratório;7
+7023049;362026;SG não especificado;1
+7023049;372026;Outro vírus respiratório;1
+7023049;382026;Outro vírus respiratório;3
+7023049;382026;SG não especificado;5
+7023049;392026;Outro vírus respiratório;2
+7023049;392026;SG não especificado;1
+7023049;402026;Outro vírus respiratório;1
+7023049;402026;SG não especificado;4
+7023049;412026;COVID-19;1
+7023049;412026;SG não especificado;2
+7023049;422026;Influenza A;1
+7023049;422026;Outro vírus respiratório;1
+7023049;422026;SG não especificado;4
+7023049;432026;COVID-19;2
+7023049;432026;Outro vírus respiratório;1
+7023049;432026;SG não especificado;1
+7023049;442026;Outro vírus respiratório;1
+7023049;442026;SG não especificado;1
