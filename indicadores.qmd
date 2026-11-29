@@ -47,10 +47,6 @@ ojs_define(
 ```
 
 ```{ojs}
-//| label: ojs-core
-//| include: false
-import * as Plot from "@observablehq/plot"
-
 nomesUnidades = ({
   "6986609": "UPA Zona Sul (Maringá)",
   "7023049": "UPA Sarandi (Sarandi)"
