@@ -1,5 +1,6 @@
 # criar_dashboard_sentinela.R
-# Gera o arquivo sentinela.qmd (Quarto dashboard) do painel de desempenho da
+# Gera sentinela.qmd e sentinela.css (página HTML Quarto, identidade visual do
+# "Resumo semanal SRAG") do painel de desempenho da
 # Vigilância Sentinela de SG, 15ª RS Maringá.
 #
 # O .qmd gerado NÃO lê o DBF. Ele lê apenas tabelas agregadas em dados_agregados/.
@@ -17,6 +18,7 @@
 
 UNIDADES   <- c("UPA Zona Sul", "UPA Sarandi")
 ARQUIVO_QMD <- "sentinela.qmd"
+ARQUIVO_CSS <- "sentinela.css"
 PASTA_DADOS <- "dados_agregados"
 RENDERIZAR  <- FALSE
 
@@ -111,16 +113,82 @@ gerar_dados_demo <- function(pasta, unidades) {
 }
 
 # ---------------------------------------------------------------------------
+# CSS (identidade visual do "Resumo semanal SRAG", 15ª RS)
+# ---------------------------------------------------------------------------
+css_sentinela <- r"-----(@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+body{margin:0;background:#F4F6F7;font-family:Inter,system-ui,sans-serif;color:#1A2B33}
+#quarto-content,#quarto-document-content{background:transparent}
+.sg-wrap{box-sizing:border-box;width:100%;max-width:1280px;margin:0 auto;padding:24px;display:flex;flex-direction:column;gap:16px}
+.sg-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.sg-top h1{margin:0;font-size:36px;line-height:1.1;font-weight:700;color:#1B3A5C;border:0;padding:0}
+.sg-top p{margin:6px 0 0;font-size:16px;font-weight:600;color:#1D5C52}
+.sg-badge{padding:6px 12px;border:1px solid #B45309;border-radius:999px;font-size:13px;font-weight:600;color:#8A3F06;background:#FEF3E2}
+.sg-row{display:flex;flex-wrap:wrap;gap:16px;align-items:stretch}
+.sg-card{border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.1);min-width:0;display:flex;flex-direction:column}
+.sg-hd{padding:10px 16px;color:#fff;font-weight:700;font-size:18px}
+.sg-hd p{margin:0}
+.sg-hd.verde{background:#1D5C52}
+.sg-hd.azul{background:#1B3A5C}
+.sg-hd.roxo{background:#5B4A8A}
+.sg-hd.vermelho{background:#8A2E22}
+.sg-body{padding:16px;flex:1;box-sizing:border-box}
+.sg-body.verde{background:#E6F1EE}
+.sg-body.azul{background:#E8EFF6}
+.sg-body.roxo{background:#EEEAF5}
+.sg-body.vermelho{background:#FBE9E7}
+.sg-body p{margin:0}
+.sg-body img{max-width:100%;height:auto}
+.sg-body figure{margin:0}
+.cols{display:flex;flex-wrap:wrap;gap:24px}
+.cols>div{flex:1 1 160px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.tile{margin-bottom:10px}
+.big{font-size:40px;font-weight:700;line-height:1.1;margin:0}
+.mid{font-size:28px;font-weight:700;line-height:1.1;margin:0}
+.lbl{font-size:14px;line-height:1.35;color:#33444C;margin:4px 0 0}
+.lbl.b{font-weight:600}
+.src{font-size:12px;line-height:1.4;color:#4F5F67;margin:12px 0 0}
+.yr{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:6px}
+.yr b{display:block;font-size:20px}
+.yr span{font-size:13px;color:#33444C}
+.verde{color:#1D5C52}
+.azul{color:#1B3A5C}
+.roxo{color:#4A3A78}
+.vermelho{color:#8A2E22}
+.sg-body.verde .lbl,.sg-body.azul .lbl,.sg-body.roxo .lbl{color:#33444C}
+.sg-body.vermelho .lbl{color:#5E1F17}
+.sg-tb{width:100%;border-collapse:collapse;font-size:15px}
+.sg-tb th{background:#D6E3F0;color:#1B3A5C;font-weight:700;padding:9px 12px;text-align:left}
+.sg-tb td{padding:9px 12px;border-bottom:1px solid #D3DEE8;vertical-align:middle}
+.sg-tb tr.g td{background:#E8EFF6;color:#1B3A5C;font-weight:700;font-size:13px}
+.chip{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap;margin-left:4px}
+.c-meta{background:#1D5C52;color:#fff}
+.c-ressalva{background:#E6F1EE;color:#1D5C52;border:1px solid #1D5C52}
+.c-baixo{background:#FEF3E2;color:#8A3F06;border:1px solid #B45309}
+.c-baixissimo{background:#8A2E22;color:#fff}
+.c-acima{background:#5B4A8A;color:#fff}
+.c-silencioso{background:#4F5F67;color:#fff}
+.c-semdado{background:#E1E5E8;color:#4F5F67}
+.sg-legenda{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sg-wrap .nav-tabs{border-bottom:2px solid #D3DEE8}
+.sg-wrap .nav-tabs .nav-link{color:#33444C;font-weight:600;font-size:16px;border:0}
+.sg-wrap .nav-tabs .nav-link.active{color:#1B3A5C;background:transparent;border-bottom:3px solid #1B3A5C}
+.sg-wrap .tab-content{padding-top:16px}
+.sg-wrap .tab-content>.tab-pane>*+*{margin-top:16px}
+)-----"
+
+# ---------------------------------------------------------------------------
 # Texto do .qmd
 # ---------------------------------------------------------------------------
 cabecalho_e_setup <- r"-----(---
-title: "Vigilância sentinela de síndrome gripal"
-subtitle: "Indicadores de desempenho e resultado · 15ª Regional de Saúde de Maringá"
+pagetitle: "Vigilância Sentinela de SG — 15ª RS"
 lang: pt
 format:
-  dashboard:
-    scrolling: true
-    nav-buttons: []
+  html:
+    page-layout: custom
+    css: sentinela.css
+    toc: false
+    code-tools: false
 execute:
   echo: false
   warning: false
@@ -133,7 +201,6 @@ library(dplyr)
 library(tidyr)
 library(readr)
 library(ggplot2)
-library(gt)
 library(scales)
 
 pasta <- "dados_agregados"
@@ -147,8 +214,15 @@ r_pos     <- ler("resultado_positividade.csv")
 r_vse     <- ler("resultado_virus_se.csv")
 r_vfx     <- ler("resultado_virus_faixa.csv")
 
+ordem_unid <- c({{ORDEM_UNIDADES}})
+ordenar <- function(d) mutate(d, unidade = factor(unidade, levels = ordem_unid))
+r_prop <- ordenar(r_prop); r_pos <- ordenar(r_pos)
+r_vse  <- ordenar(r_vse);  r_vfx <- ordenar(r_vfx)
+
 periodo_atual <- max(ind_tri$periodo)
 ind_tri <- filter(ind_tri, periodo == periodo_atual)
+un <- intersect(ordem_unid, unique(ind_tri$unidade))
+gerado <- format(file.mtime(file.path(pasta, "indicadores_trimestre.csv")), "%d/%m/%Y")
 
 nomes <- c(
   `1`  = "SE com envio de dados agregados",
@@ -165,6 +239,7 @@ nomes <- c(
 grupos <- c(`1`="Processo", `2`="Processo", `3`="Processo", `4`="Processo",
             `5`="Qualidade", `6`="Qualidade", `7`="Qualidade", `8`="Qualidade",
             `9`="Qualidade", `14`="Qualidade")
+ordem_ind <- intersect(c(1:9, 14), unique(ind_tri$indicador))
 
 # Faixas do Caderno de Análise (MS) e da NT 9 (SESA-PR).
 # [Inferência] Limites com valores decimais (ex.: 80,5) não estão definidos nos
@@ -185,248 +260,391 @@ classificar <- function(ind, v) {
 }
 na_meta <- c("Meta atingida", "Meta atingida com ressalva", "Dentro do recomendado")
 
+# Cores dos gráficos (paleta do Resumo semanal SRAG)
 cores <- c(
-  "Meta atingida"              = "#0ca30c",
-  "Meta atingida com ressalva" = "#7fcf7f",
-  "Dentro do recomendado"      = "#0ca30c",
-  "Baixo desempenho"           = "#fab219",
-  "Baixíssimo desempenho"      = "#d03b3b",
-  "Abaixo do recomendado"      = "#ec835a",
-  "Acima do recomendado"       = "#6250d6",
-  "Silencioso"                 = "#898781",
-  "Sem dado"                   = "#e1e0d9"
+  "Meta atingida"              = "#1D5C52",
+  "Meta atingida com ressalva" = "#8CBFB3",
+  "Dentro do recomendado"      = "#1D5C52",
+  "Baixo desempenho"           = "#E0A44A",
+  "Baixíssimo desempenho"      = "#8A2E22",
+  "Abaixo do recomendado"      = "#E0A44A",
+  "Acima do recomendado"       = "#5B4A8A",
+  "Silencioso"                 = "#7C8A91",
+  "Sem dado"                   = "#D5DCE0"
 )
 cor_texto <- c(
-  "Meta atingida" = "white", "Meta atingida com ressalva" = "#173404",
-  "Dentro do recomendado" = "white", "Baixo desempenho" = "#412402",
-  "Baixíssimo desempenho" = "white", "Abaixo do recomendado" = "#4A1B0C",
-  "Acima do recomendado" = "white", "Silencioso" = "white", "Sem dado" = "#2c2c2a"
+  "Meta atingida" = "white", "Meta atingida com ressalva" = "#0F3A33",
+  "Dentro do recomendado" = "white", "Baixo desempenho" = "#4A2A05",
+  "Baixíssimo desempenho" = "white", "Abaixo do recomendado" = "#4A2A05",
+  "Acima do recomendado" = "white", "Silencioso" = "white", "Sem dado" = "#33444C"
 )
+chip_css <- c(
+  "Meta atingida" = "c-meta", "Dentro do recomendado" = "c-meta",
+  "Meta atingida com ressalva" = "c-ressalva",
+  "Baixo desempenho" = "c-baixo", "Abaixo do recomendado" = "c-baixo",
+  "Baixíssimo desempenho" = "c-baixissimo", "Acima do recomendado" = "c-acima",
+  "Silencioso" = "c-silencioso", "Sem dado" = "c-semdado"
+)
+pal_virus <- c("#1D5C52", "#1B3A5C", "#5B4A8A", "#B45309", "#8A2E22", "#4F9A8B", "#7A8FA6")
+pal_unid  <- rep_len(c("#1D5C52", "#5B4A8A", "#1B3A5C"), length(ordem_unid))
 
-fmt <- function(ind, v) ifelse(is.na(v), "sem dado",
-  ifelse(ind == 3, format(round(v, 1), decimal.mark = ","),
-         paste0(round(v), "%")))
+# Formatação
+fmt <- function(ind, v) {
+  vapply(seq_along(v), function(k) {
+    x <- v[k]; i <- if (length(ind) == 1) ind else ind[k]
+    if (is.na(x)) "sem dado"
+    else if (i == 3) format(round(x, 1), nsmall = 1, decimal.mark = ",", trim = TRUE)
+    else paste0(format(round(x, 1), decimal.mark = ",", trim = TRUE), "%")
+  }, character(1))
+}
+fmt0 <- function(ind, v) ifelse(ind == 3, sprintf("%.1f", v), sprintf("%.0f", v))
+pct <- function(p) paste0(format(round(100 * p, 1), decimal.mark = ",", trim = TRUE), "%")
+num <- function(x) ifelse(is.na(x), "–", format(round(x), big.mark = ".", decimal.mark = ",", trim = TRUE))
+fator_se <- function(se) {
+  niveis <- sort(unique(se))
+  lab <- if (length(unique(niveis %/% 100)) > 1)
+    paste0(niveis %/% 100, "-", sprintf("%02d", niveis %% 100)) else sprintf("%02d", niveis %% 100)
+  factor(se, levels = niveis, labels = lab)
+}
+
+# Helpers de HTML (cartões do Resumo semanal SRAG)
+esc  <- htmltools::htmlEscape
+emit <- function(x) cat("\n```{=html}\n", x, "\n```\n", sep = "")
+chip <- function(classe) sprintf('<span class="chip %s">%s</span>', chip_css[[classe]], esc(classe))
+card <- function(titulo, cor, corpo, flex = "1 1 320px")
+  sprintf('<div class="sg-card" style="flex:%s"><div class="sg-hd %s"><p>%s</p></div><div class="sg-body %s">%s</div></div>',
+          flex, cor, esc(titulo), cor, corpo)
+grade_un <- function(vals, cor)
+  paste0('<div class="yr">',
+         paste0('<div><span>', esc(names(vals)), '</span><b class="', cor, '">', vals, '</b></div>', collapse = ""),
+         '</div>')
+tile <- function(titulo, vals, cor)
+  paste0('<div class="tile"><p class="lbl b">', esc(titulo), '</p>', grade_un(vals, cor), '</div>')
+pega <- function(ind, col = "valor") {
+  vapply(un, function(u) {
+    v <- ind_tri[[col]][ind_tri$unidade == u & ind_tri$indicador == ind]
+    if (length(v)) as.numeric(v[1]) else NA_real_
+  }, numeric(1))
+}
 
 ind_tri <- ind_tri |>
   mutate(classe = classificar(indicador, valor),
          nome   = nomes[as.character(indicador)],
          grupo  = grupos[as.character(indicador)])
 
-tema <- theme_minimal(base_size = 12) +
-  theme(panel.grid.minor = element_blank(), legend.position = "bottom")
+tema <- theme_minimal(base_size = 13) +
+  theme(panel.grid.minor = element_blank(), legend.position = "bottom",
+        text = element_text(colour = "#33444C"),
+        plot.background = element_rect(fill = NA, colour = NA))
+esc_x <- scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 3)])
+```
+
+)-----"
+
+topo_qmd <- r"-----(
+```{r}
+#| output: asis
+emit(paste0(
+  '<div class="sg-top"><div><h1>VIGILÂNCIA SENTINELA DE SG</h1><p>Acumulado ',
+  esc(periodo_atual), ' · 15ª Regional de Saúde de Maringá · ',
+  length(un), ' unidades sentinelas</p></div>',
+  '<div class="sg-badge">Dados preliminares</div></div>'))
 ```
 
 )-----"
 
 pagina_resumo <- r"-----(
-# Resumo
+::: {.panel-tabset}
 
-## Row {height=22%}
+## Resumo
 
 ```{r}
-#| content: valuebox
-#| title: "Período avaliado"
-list(icon = "calendar3", color = "light", value = periodo_atual)
+#| output: asis
+nm <- vapply(un, function(u) {
+  d <- ind_tri[ind_tri$unidade == u, ]
+  paste(sum(d$classe %in% na_meta), "de", nrow(d))
+}, character(1))
+c1 <- card("Desempenho | Indicadores na meta", "verde",
+  paste0('<div class="cols">',
+         paste0('<div><p class="lbl b">', esc(un), '</p><p class="big verde">', nm,
+                '</p><p class="lbl">indicadores de processo e qualidade</p></div>', collapse = ""),
+         '</div>'),
+  "1.4 1 320px")
+
+fora <- ind_tri[!ind_tri$classe %in% na_meta, ]
+if (nrow(fora) == 0) {
+  c2 <- card("Ponto de atenção", "verde",
+             '<p class="lbl">Nenhum indicador fora da meta no período.</p>', "1 1 300px")
+} else {
+  corpo2 <- paste0(vapply(sort(unique(fora$indicador)), function(i) {
+    d <- ind_tri[ind_tri$indicador == i, ]
+    vals <- setNames(paste0(fmt(i, d$valor), " ", vapply(d$classe, chip, character(1), USE.NAMES = FALSE)),
+                     as.character(d$unidade))
+    vals <- vals[intersect(un, names(vals))]
+    paste0('<div class="tile"><p class="lbl b">Ind. ', i, ' · ', esc(nomes[[as.character(i)]]),
+           '</p>', grade_un(vals, "vermelho"), '</div>')
+  }, character(1)), collapse = "")
+  c2 <- card("Ponto de atenção", "vermelho", corpo2, "1 1 300px")
+}
+emit(paste0('<div class="sg-row">', c1, c2, '</div>'))
 ```
 
 ```{r}
-#| content: valuebox
-#| title: "Indicadores na meta"
-d <- ind_tri |> group_by(unidade) |>
-  summarise(ok = sum(classe %in% na_meta), n = n(), .groups = "drop")
-list(icon = "check2-circle", color = "primary",
-     value = paste(paste0(d$unidade, ": ", d$ok, " de ", d$n), collapse = " · "))
+#| output: asis
+amostras <- setNames(num(pega(3, "numerador")), un)
+media    <- setNames(fmt(3, pega(3)), un)
+secoleta <- setNames(fmt(2, pega(2)), un)
+corpo <- paste0('<div class="tiles">',
+  tile("Amostras coletadas no período", amostras, "roxo"),
+  tile("Média de amostras por SE (recomendado: 4 a 20)", media, "roxo"),
+  tile("SE com coleta de amostras", secoleta, "roxo"),
+  '</div><p class="src">Fonte: Sivep-Gripe. Dados agregados gerados em ', gerado, '.</p>')
+emit(card("Coleta de amostras", "roxo", corpo))
 ```
 
-## Row
-
 ```{r}
-#| title: "Semáforo dos indicadores de processo e qualidade"
-unid <- sort(unique(ind_tri$unidade))
-larga <- ind_tri |>
-  mutate(txt = paste0(fmt(indicador, valor), " · ", classe)) |>
-  select(grupo, indicador, nome, unidade, txt) |>
-  pivot_wider(names_from = unidade, values_from = txt) |>
-  arrange(match(grupo, c("Processo", "Qualidade")), indicador) |>
-  mutate(nome = paste0(indicador, ". ", nome)) |>
-  select(grupo, nome, all_of(unid))
-
-tab <- larga |>
-  gt(groupname_col = "grupo", rowname_col = "nome") |>
-  tab_options(table.font.size = px(13), data_row.padding = px(6))
-
-for (u in unid) {
-  cl <- ind_tri |> filter(unidade == u) |>
-    arrange(match(grupo, c("Processo", "Qualidade")), indicador) |> pull(classe)
-  for (i in seq_along(cl)) {
-    tab <- tab |> tab_style(
-      style = list(cell_fill(color = cores[[cl[i]]]),
-                   cell_text(color = cor_texto[[cl[i]]])),
-      locations = cells_body(columns = all_of(u), rows = i))
+#| output: asis
+cab <- paste0('<th>Indicador</th>', paste0('<th>', esc(un), '</th>', collapse = ""))
+corpo <- ""
+for (g in c("Processo", "Qualidade")) {
+  corpo <- paste0(corpo, '<tr class="g"><td colspan="', length(un) + 1, '">', g, '</td></tr>')
+  for (i in ordem_ind[grupos[as.character(ordem_ind)] == g]) {
+    cel <- vapply(un, function(u) {
+      d <- ind_tri[ind_tri$unidade == u & ind_tri$indicador == i, ]
+      if (!nrow(d)) return('<td>sem dado</td>')
+      paste0('<td><b>', fmt(i, d$valor[1]), '</b> ', chip(d$classe[1]), '</td>')
+    }, character(1))
+    corpo <- paste0(corpo, '<tr><td>', i, '. ', esc(nomes[[as.character(i)]]), '</td>',
+                    paste0(cel, collapse = ""), '</tr>')
   }
 }
-tab
+tabela <- paste0('<table class="sg-tb"><thead><tr>', cab, '</tr></thead><tbody>', corpo, '</tbody></table>')
+leg <- paste0('<div class="sg-legenda">',
+  chip("Meta atingida"), chip("Meta atingida com ressalva"), chip("Baixo desempenho"),
+  chip("Baixíssimo desempenho"), chip("Silencioso"), '</div>',
+  '<p class="src">Meta atingida: 81 a 100%. Baixo desempenho: 21 a 80%. Baixíssimo: 1 a 20%. Silencioso: 0%. ',
+  'Ind. 7: de 81 a 94% a meta é atingida com ressalva. Ind. 3: abaixo (1 a 3), dentro (4 a 20), acima (21 ou mais). ',
+  'Faixas conforme Caderno de Análise (MS) e NT 9 (SESA-PR).</p>')
+emit(card("Processo e qualidade | Indicadores por unidade", "azul", paste0(tabela, leg), "1 1 100%"))
 ```
 
 ```{r}
-#| title: "Legenda"
-leg <- tibble(Faixa = c("Meta atingida (81 a 100%)",
-                        "Meta atingida com ressalva (ind. 7: 81 a 94%)",
-                        "Baixo desempenho (21 a 80%)",
-                        "Baixíssimo desempenho (1 a 20%)",
-                        "Silencioso (0%)",
-                        "Ind. 3: abaixo (1 a 3) · dentro (4 a 20) · acima (21 ou mais)"))
-gt(leg) |> tab_options(table.font.size = px(12))
+#| output: asis
+p10 <- r_prop |> group_by(unidade) |> summarise(p = sum(atend_sg) / sum(atend_gerais), .groups = "drop")
+v10 <- setNames(pct(p10$p), as.character(p10$unidade))[un]
+p11 <- r_pos |> mutate(p = positivos / testados) |>
+  group_by(unidade) |> slice_max(p, n = 1, with_ties = FALSE) |> ungroup()
+v11 <- setNames(paste0(p11$virus, " ", pct(p11$p)), as.character(p11$unidade))[un]
+corpo <- paste0('<div class="tiles">',
+  tile("Ind. 10 · Atendimentos por SG sobre consultas gerais (acumulado)", v10, "verde"),
+  tile("Ind. 11 · Vírus com maior positividade entre os testados", v11, "verde"),
+  '</div><p class="lbl">Ind. 12 e 13 (circulação viral por semana e por faixa etária): aba Resultado.</p>')
+emit(card("Resultado | Circulação viral e demanda por SG", "verde", corpo, "1 1 100%"))
 ```
+
 )-----"
 
 pagina_unidade <- r"-----(
-# {{UNIDADE}}
-
-## Row {height=22%}
+## {{UNIDADE}}
 
 ```{r}
-#| content: valuebox
-#| title: "Fichas SG no período"
+#| output: asis
 u <- "{{UNIDADE}}"
-list(icon = "clipboard2-pulse", color = "primary",
-     value = sum(fichas_se$fichas[fichas_se$unidade == u]))
+d <- ind_tri[ind_tri$unidade == u, ]
+corpo <- paste0('<div class="tiles">',
+  '<div class="tile"><p class="lbl b">Amostras coletadas no período</p><p class="big verde">',
+  num(sum(fichas_se$fichas[fichas_se$unidade == u])), '</p></div>',
+  '<div class="tile"><p class="lbl b">Indicadores na meta</p><p class="big verde">',
+  sum(d$classe %in% na_meta), ' de ', nrow(d), '</p></div>',
+  '<div class="tile"><p class="lbl b">Média de amostras por SE</p><p class="big verde">',
+  fmt(3, d$valor[d$indicador == 3][1]), '</p><p class="lbl">Recomendado: 4 a 20</p></div>',
+  '</div>')
+emit(card(paste0(u, " | Resumo"), "verde", corpo, "1 1 100%"))
 ```
 
-```{r}
-#| content: valuebox
-#| title: "Indicadores na meta"
-d <- filter(ind_tri, unidade == u)
-list(icon = "check2-circle", color = "success",
-     value = paste(sum(d$classe %in% na_meta), "de", nrow(d)))
-```
+::::: {.sg-row}
 
+:::: {.sg-card style="flex:1 1 420px"}
+::: {.sg-hd .roxo}
+Amostras coletadas por semana epidemiológica
+:::
+::: {.sg-body}
 ```{r}
-#| content: valuebox
-#| title: "Média de amostras por SE"
-v <- ind_tri$valor[ind_tri$unidade == u & ind_tri$indicador == 3]
-list(icon = "eyedropper", color = "light",
-     value = fmt(3, v), caption = "Recomendado: 4 a 20")
-```
-
-## Row
-
-```{r}
-#| title: "Fichas SG por semana epidemiológica"
+#| fig-width: 7
+#| fig-height: 3.8
 fichas_se |> filter(unidade == u) |>
-  mutate(se = factor(se)) |>
+  mutate(se = fator_se(se)) |>
   ggplot(aes(se, fichas, group = 1)) +
-  geom_line(linewidth = 0.9, color = "#2a78d6") +
-  geom_point(size = 2.5, color = "#2a78d6") +
-  labs(x = "Semana epidemiológica", y = "Fichas SG") + tema
+  geom_line(linewidth = 1, color = "#5B4A8A") +
+  geom_point(size = 2.2, color = "#5B4A8A") +
+  esc_x + labs(x = "Semana epidemiológica", y = "Amostras coletadas") + tema
 ```
+:::
+::::
 
+:::: {.sg-card style="flex:1.4 1 520px"}
+::: {.sg-hd .azul}
+Indicador por semana epidemiológica
+:::
+::: {.sg-body}
 ```{r}
-#| title: "Indicador por semana epidemiológica"
-ind_se |> filter(unidade == u) |>
+#| fig-width: 9
+#| fig-height: 3.8
+d <- ind_se |> filter(unidade == u) |>
   mutate(classe = classificar(indicador, valor),
-         se = factor(se),
+         se = fator_se(se),
          ind = factor(paste0("Ind. ", indicador),
-                      levels = rev(unique(paste0("Ind. ", sort(unique(indicador))))))) |>
-  ggplot(aes(se, ind, fill = classe)) +
-  geom_tile(color = "white", linewidth = 0.6) +
-  geom_text(aes(label = fmt(indicador, valor), color = classe), size = 3.2) +
+                      levels = rev(paste0("Ind. ", sort(unique(indicador))))))
+ggplot(d, aes(se, ind, fill = classe)) +
+  geom_tile(color = "white", linewidth = 0.5) +
+  (if (n_distinct(d$se) <= 16)
+     geom_text(aes(label = fmt0(indicador, valor), color = classe), size = 3.2)) +
   scale_fill_manual(values = cores, name = NULL) +
   scale_color_manual(values = cor_texto, guide = "none") +
-  labs(x = "Semana epidemiológica", y = NULL) + tema
+  esc_x + labs(x = "Semana epidemiológica", y = NULL) + tema
 ```
+:::
+::::
 
-## Row
+:::::
 
 ```{r}
-#| title: "Detalhe: numerador e denominador do período"
-ind_tri |> filter(unidade == u) |>
-  arrange(indicador) |>
-  transmute(Indicador = paste0(indicador, ". ", nome),
-            Valor = fmt(indicador, valor),
-            Numerador = numerador, Denominador = denominador,
-            Faixa = classe) |>
-  gt() |> sub_missing(missing_text = "–") |>
-  tab_options(table.font.size = px(12))
+#| output: asis
+d <- ind_tri[ind_tri$unidade == u, ]
+d <- d[order(d$indicador), ]
+linhas <- paste0('<tr><td>', d$indicador, '. ', esc(d$nome), '</td><td><b>', fmt(d$indicador, d$valor),
+                 '</b></td><td>', num(d$numerador), '</td><td>', num(d$denominador), '</td><td>',
+                 vapply(d$classe, chip, character(1), USE.NAMES = FALSE), '</td></tr>', collapse = "")
+tab <- paste0('<table class="sg-tb"><thead><tr><th>Indicador</th><th>Valor</th><th>Numerador</th>',
+              '<th>Denominador</th><th>Faixa</th></tr></thead><tbody>', linhas, '</tbody></table>')
+emit(card(paste0(u, " | Detalhe do período"), "azul", tab, "1 1 100%"))
 ```
+
 )-----"
 
 pagina_resultado <- r"-----(
-# Resultado
+## Resultado
 
-Indicadores de resultado (10 a 13). Não têm meta no Caderno de Análise; servem para leitura da circulação viral e da demanda por SG.
+::::: {.sg-row}
 
-## Row
-
+:::: {.sg-card style="flex:1 1 460px"}
+::: {.sg-hd .verde}
+Ind. 10 · Casos de SG sobre consultas gerais, por SE
+:::
+::: {.sg-body}
 ```{r}
-#| title: "Ind. 10: casos de SG sobre consultas gerais, por SE"
+#| fig-width: 7
+#| fig-height: 3.8
 r_prop |>
-  mutate(prop = atend_sg / atend_gerais, se = factor(se)) |>
+  mutate(prop = atend_sg / atend_gerais, se = fator_se(se)) |>
   ggplot(aes(se, prop, group = unidade, color = unidade)) +
-  geom_line(linewidth = 0.9) + geom_point(size = 2.2) +
+  geom_line(linewidth = 1) + geom_point(size = 2) +
   scale_y_continuous(labels = label_percent(accuracy = 0.1, decimal.mark = ",")) +
-  scale_color_manual(values = c("#2a78d6", "#eb6834"), name = NULL) +
-  labs(x = "Semana epidemiológica", y = "Atendimentos SG / gerais") + tema
+  scale_color_manual(values = pal_unid, name = NULL) +
+  esc_x + labs(x = "Semana epidemiológica", y = "Atendimentos SG / gerais") + tema
 ```
+:::
+::::
 
+:::: {.sg-card style="flex:1 1 460px"}
+::: {.sg-hd .verde}
+Ind. 11 · Positividade por vírus no período
+:::
+::: {.sg-body}
 ```{r}
-#| title: "Ind. 11: positividade por vírus no período"
+#| fig-width: 7
+#| fig-height: 3.8
 r_pos |>
   mutate(pos = positivos / testados) |>
   ggplot(aes(virus, pos, fill = unidade)) +
   geom_col(position = position_dodge(width = 0.7), width = 0.6) +
   scale_y_continuous(labels = label_percent(decimal.mark = ",")) +
-  scale_fill_manual(values = c("#2a78d6", "#eb6834"), name = NULL) +
-  labs(x = NULL, y = "Positividade") + tema
+  scale_fill_manual(values = pal_unid, name = NULL) +
+  labs(x = NULL, y = "Positividade") + tema +
+  theme(axis.text.x = element_text(angle = 30, hjust = 1))
 ```
+:::
+::::
 
-## Row
+:::::
 
+::::: {.sg-row}
+
+:::: {.sg-card style="flex:1.4 1 520px"}
+::: {.sg-hd .azul}
+Ind. 12 · Circulação viral por SE de início dos sintomas
+:::
+::: {.sg-body}
 ```{r}
-#| title: "Ind. 12: circulação viral por SE de início dos sintomas"
-r_vse |> mutate(se = factor(se)) |>
+#| fig-width: 9
+#| fig-height: 5
+r_vse |> mutate(se = fator_se(se)) |>
   ggplot(aes(se, n, fill = virus)) +
-  geom_col(width = 0.7) + facet_wrap(~unidade, ncol = 1) +
-  labs(x = "Semana epidemiológica", y = "Casos positivos", fill = NULL) + tema
+  geom_col(width = 0.8) + facet_wrap(~unidade, ncol = 1) +
+  scale_fill_manual(values = rep_len(pal_virus, n_distinct(r_vse$virus)), name = NULL) +
+  esc_x + labs(x = "Semana epidemiológica", y = "Casos positivos") + tema
 ```
+:::
+::::
 
+:::: {.sg-card style="flex:1 1 420px"}
+::: {.sg-hd .azul}
+Ind. 13 · Circulação viral por faixa etária
+:::
+::: {.sg-body}
 ```{r}
-#| title: "Ind. 13: circulação viral por faixa etária"
+#| fig-width: 7
+#| fig-height: 5
+niveis_faixa <- c("Menor de 1 ano", "1 a 4 anos", "5 a 19 anos", "20 a 39 anos",
+                  "40 a 59 anos", "60 anos ou mais")
+niveis_faixa <- c(intersect(niveis_faixa, unique(r_vfx$faixa_etaria)),
+                  setdiff(unique(r_vfx$faixa_etaria), niveis_faixa))
 r_vfx |>
-  mutate(faixa_etaria = factor(faixa_etaria, levels = unique(faixa_etaria))) |>
+  mutate(faixa_etaria = factor(faixa_etaria, levels = niveis_faixa)) |>
   ggplot(aes(faixa_etaria, n, fill = virus)) +
   geom_col(width = 0.7) + facet_wrap(~unidade, ncol = 1) +
-  labs(x = "Faixa etária", y = "Casos positivos", fill = NULL) + tema
+  scale_fill_manual(values = rep_len(pal_virus, n_distinct(r_vfx$virus)), name = NULL) +
+  labs(x = "Faixa etária", y = "Casos positivos") + tema +
+  theme(axis.text.x = element_text(angle = 30, hjust = 1))
 ```
+:::
+::::
+
+:::::
+
 )-----"
 
 pagina_metodologia <- r"-----(
-# Metodologia
+## Metodologia
 
-## Row
-
-```{r}
-#| content: valuebox
-#| title: "Última atualização dos dados agregados"
-list(icon = "arrow-repeat", color = "light",
-     value = format(file.mtime(file.path(pasta, "indicadores_trimestre.csv")), "%d/%m/%Y"))
-```
-
-## Row
-
-::: {.card title="Sobre o painel"}
+::::: {.sg-card}
+::: {.sg-hd .azul}
+Sobre o painel
+:::
+::: {.sg-body .azul}
 Este painel acompanha o desempenho da Vigilância Sentinela de Síndrome Gripal (SG) nas unidades sentinelas da 15ª Regional de Saúde de Maringá. Ele mede a qualidade do processo de vigilância. Não descreve a situação epidemiológica de SRAG.
 
 **Fonte dos dados:** ficha individual de SG e agregado semanal do Sivep-Gripe. Só dados agregados são publicados.
 
 **Referências:** Nota Técnica nº 9, de 27/11/2025, SESA-PR (atualizada em 15/09/2026), e Caderno de Análise: Indicadores de Desempenho e Resultado das Unidades Sentinelas da Vigilância da Síndrome Gripal no Brasil, Ministério da Saúde.
 
-**Meta:** todos os indicadores de processo e qualidade acima de 80%. Cálculo trimestral.
+**Meta:** todos os indicadores de processo e qualidade acima de 80%. A NT 9 prevê o cálculo trimestral. Este painel mostra o acumulado do ano até a última semana epidemiológica com dados (o período aparece no topo da página).
+
+**Contagens por semana:** os gráficos e cartões de "amostras coletadas" contam amostras de SG, não o total de fichas notificadas.
 
 **Faixas (indicadores percentuais):** 0% silencioso; 1 a 20% baixíssimo desempenho; 21 a 80% baixo desempenho; 81 a 100% meta atingida. No indicador 7, de 81 a 94% a meta é atingida com ressalva. No indicador 3, a média de 4 a 20 amostras por SE é a faixa recomendada.
 
-**Indicadores:** 1 SE com envio de agregado; 2 SE com coleta; 3 média de amostras por SE; 4 homogeneidade do envio; 5 definição de caso; 6 completude de raça/cor, escolaridade e antiviral; 7 amostras processadas por RT-PCR; 8 RT-PCR em até 10 dias; 9 casos encerrados em até 60 dias; 14 completude de contato com animais (indicador estadual). Os indicadores 10 a 13 estão na página Resultado.
+**Indicadores:** 1 SE com envio de agregado; 2 SE com coleta; 3 média de amostras por SE; 4 homogeneidade do envio; 5 definição de caso; 6 completude de raça/cor, escolaridade e antiviral; 7 amostras processadas por RT-PCR; 8 RT-PCR em até 10 dias; 9 casos encerrados em até 60 dias; 14 completude de contato com animais (indicador estadual). Os indicadores 10 a 13 estão na aba Resultado.
 :::
+:::::
+
+:::
+
+```{r}
+#| output: asis
+emit(paste0('<p class="src">Fonte: Ficha SG individual e agregado semanal (Sivep-Gripe). ',
+            'Dados agregados gerados em ', gerado, '. Dados preliminares, sujeitos a atualização.</p>'))
+```
 )-----"
 
 # ---------------------------------------------------------------------------
@@ -435,9 +653,11 @@ Este painel acompanha o desempenho da Vigilância Sentinela de Síndrome Gripal 
 montar_qmd <- function(unidades) {
   paginas_unidade <- vapply(unidades, function(u)
     gsub("{{UNIDADE}}", u, pagina_unidade, fixed = TRUE), character(1))
-  paste0(cabecalho_e_setup, pagina_resumo,
+  ordem <- paste0('"', unidades, '"', collapse = ", ")
+  setup <- gsub("{{ORDEM_UNIDADES}}", ordem, cabecalho_e_setup, fixed = TRUE)
+  paste0(setup, "\n::: {.sg-wrap}\n", topo_qmd, pagina_resumo,
          paste(paginas_unidade, collapse = "\n"),
-         pagina_resultado, pagina_metodologia)
+         pagina_resultado, pagina_metodologia, "\n:::\n")
 }
 
 # Dados demo apenas se NÃO existir o arquivo principal (nunca sobrescreve reais)
@@ -447,7 +667,8 @@ if (!file.exists(file.path(PASTA_DADOS, "indicadores_trimestre.csv"))) {
 }
 
 writeLines(montar_qmd(UNIDADES), ARQUIVO_QMD, useBytes = TRUE)
-message("Arquivo criado: ", ARQUIVO_QMD)
+writeLines(css_sentinela, ARQUIVO_CSS, useBytes = TRUE)
+message("Arquivos criados: ", ARQUIVO_QMD, " e ", ARQUIVO_CSS)
 
 # Privacidade: garante que dados individuais não vão para o Git
 if (file.exists(".gitignore")) gi <- readLines(".gitignore") else gi <- character()
