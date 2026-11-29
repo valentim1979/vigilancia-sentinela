@@ -25,3 +25,5 @@ Thumbs.db
 /.quarto/
 
 **/*.quarto_ipynb
+dados_brutos/
+dados_individuais/

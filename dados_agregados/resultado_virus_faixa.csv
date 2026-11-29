@@ -1,0 +1,52 @@
+unidade,faixa_etaria,virus,n
+UPA Zona Sul,20 a 39 anos,Influenza A,9
+UPA Zona Sul,20 a 39 anos,Influenza B,9
+UPA Zona Sul,20 a 39 anos,Metapneumovírus,1
+UPA Zona Sul,20 a 39 anos,Rinovírus,23
+UPA Zona Sul,20 a 39 anos,SARS-CoV-2,3
+UPA Zona Sul,20 a 39 anos,VSR,3
+UPA Zona Sul,40 a 59 anos,Influenza A,2
+UPA Zona Sul,40 a 59 anos,Influenza B,3
+UPA Zona Sul,40 a 59 anos,Metapneumovírus,2
+UPA Zona Sul,40 a 59 anos,Rinovírus,6
+UPA Zona Sul,40 a 59 anos,SARS-CoV-2,6
+UPA Zona Sul,40 a 59 anos,VSR,3
+UPA Zona Sul,5 a 19 anos,Influenza A,1
+UPA Zona Sul,5 a 19 anos,Influenza B,6
+UPA Zona Sul,5 a 19 anos,Metapneumovírus,1
+UPA Zona Sul,5 a 19 anos,Rinovírus,4
+UPA Zona Sul,5 a 19 anos,SARS-CoV-2,3
+UPA Zona Sul,60 anos ou mais,Influenza A,1
+UPA Zona Sul,60 anos ou mais,Influenza B,2
+UPA Zona Sul,60 anos ou mais,Metapneumovírus,2
+UPA Zona Sul,60 anos ou mais,Rinovírus,12
+UPA Zona Sul,60 anos ou mais,SARS-CoV-2,3
+UPA Zona Sul,60 anos ou mais,VSR,1
+UPA Sarandi,1 a 4 anos,Metapneumovírus,1
+UPA Sarandi,1 a 4 anos,Rinovírus,4
+UPA Sarandi,1 a 4 anos,VSR,2
+UPA Sarandi,20 a 39 anos,Influenza A,11
+UPA Sarandi,20 a 39 anos,Influenza B,7
+UPA Sarandi,20 a 39 anos,Metapneumovírus,1
+UPA Sarandi,20 a 39 anos,Rinovírus,24
+UPA Sarandi,20 a 39 anos,SARS-CoV-2,2
+UPA Sarandi,20 a 39 anos,VSR,1
+UPA Sarandi,40 a 59 anos,Adenovírus,1
+UPA Sarandi,40 a 59 anos,Influenza A,2
+UPA Sarandi,40 a 59 anos,Influenza B,5
+UPA Sarandi,40 a 59 anos,Metapneumovírus,4
+UPA Sarandi,40 a 59 anos,Rinovírus,8
+UPA Sarandi,40 a 59 anos,SARS-CoV-2,4
+UPA Sarandi,40 a 59 anos,VSR,4
+UPA Sarandi,5 a 19 anos,Influenza A,3
+UPA Sarandi,5 a 19 anos,Influenza B,6
+UPA Sarandi,5 a 19 anos,Rinovírus,4
+UPA Sarandi,5 a 19 anos,SARS-CoV-2,1
+UPA Sarandi,60 anos ou mais,Adenovírus,1
+UPA Sarandi,60 anos ou mais,Influenza A,3
+UPA Sarandi,60 anos ou mais,Metapneumovírus,4
+UPA Sarandi,60 anos ou mais,Rinovírus,3
+UPA Sarandi,60 anos ou mais,SARS-CoV-2,1
+UPA Sarandi,Menor de 1 ano,Influenza B,1
+UPA Sarandi,Menor de 1 ano,Rinovírus,3
+UPA Sarandi,Menor de 1 ano,VSR,2
