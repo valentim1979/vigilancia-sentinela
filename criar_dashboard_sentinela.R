@@ -151,10 +151,11 @@ body{margin:0;background:#F4F6F7;font-family:Inter,system-ui,sans-serif;color:#1
 .yr{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:6px}
 .yr b{display:block;font-size:20px}
 .yr span{font-size:13px;color:#33444C}
-.verde{color:#1D5C52}
-.azul{color:#1B3A5C}
-.roxo{color:#4A3A78}
-.vermelho{color:#8A2E22}
+.sg-wrap .big.verde,.sg-wrap .mid.verde,.sg-wrap b.verde{color:#1D5C52}
+.sg-wrap .big.azul,.sg-wrap .mid.azul,.sg-wrap b.azul{color:#1B3A5C}
+.sg-wrap .big.roxo,.sg-wrap .mid.roxo,.sg-wrap b.roxo{color:#4A3A78}
+.sg-wrap .big.vermelho,.sg-wrap .mid.vermelho,.sg-wrap b.vermelho{color:#8A2E22}
+.sg-wrap .sg-hd,.sg-wrap .sg-hd p{color:#fff}
 .sg-body.verde .lbl,.sg-body.azul .lbl,.sg-body.roxo .lbl{color:#33444C}
 .sg-body.vermelho .lbl{color:#5E1F17}
 .sg-tb{width:100%;border-collapse:collapse;font-size:15px}
@@ -222,6 +223,19 @@ r_vse  <- ordenar(r_vse);  r_vfx <- ordenar(r_vfx)
 periodo_atual <- max(ind_tri$periodo)
 ind_tri <- filter(ind_tri, periodo == periodo_atual)
 un <- intersect(ordem_unid, unique(ind_tri$unidade))
+se_todas <- sort(unique(fichas_se$se))
+
+# Vírus por SE com zeros nas semanas sem identificação
+vse_c <- r_vse |> mutate(se = as.integer(se)) |>
+  group_by(unidade, se, virus) |> summarise(n = sum(n), .groups = "drop") |>
+  complete(unidade, se = se_todas, virus, fill = list(n = 0))
+
+# Faixas etárias em ordem natural
+niveis_faixa <- c("Menor de 1 ano", "1 a 4 anos", "5 a 19 anos", "20 a 39 anos",
+                  "40 a 59 anos", "60 anos ou mais")
+niveis_faixa <- c(intersect(niveis_faixa, unique(r_vfx$faixa_etaria)),
+                  setdiff(unique(r_vfx$faixa_etaria), niveis_faixa))
+r_vfx <- mutate(r_vfx, faixa_etaria = factor(faixa_etaria, levels = niveis_faixa))
 gerado <- format(file.mtime(file.path(pasta, "indicadores_trimestre.csv")), "%d/%m/%Y")
 
 nomes <- c(
@@ -287,6 +301,18 @@ chip_css <- c(
 )
 pal_virus <- c("#1D5C52", "#1B3A5C", "#5B4A8A", "#B45309", "#8A2E22", "#4F9A8B", "#7A8FA6")
 pal_unid  <- rep_len(c("#1D5C52", "#5B4A8A", "#1B3A5C"), length(ordem_unid))
+# Cor fixa por vírus (a mesma em todos os gráficos). Vírus novos ficam em cinza.
+cor_virus_fixa <- c("Influenza A" = "#1D5C52", "Influenza B" = "#4F9A8B",
+                    "SARS-CoV-2" = "#1B3A5C", "VSR" = "#5B4A8A",
+                    "Rinovírus" = "#B45309", "Metapneumovírus" = "#8A2E22",
+                    "Adenovírus" = "#7A8FA6")
+cores_virus <- function(v) {
+  v <- unique(as.character(v))
+  out <- setNames(rep("#9AA7AD", length(v)), v)
+  k <- intersect(v, names(cor_virus_fixa))
+  out[k] <- cor_virus_fixa[k]
+  out
+}
 
 # Formatação
 fmt <- function(ind, v) {
@@ -337,6 +363,8 @@ tema <- theme_minimal(base_size = 13) +
         text = element_text(colour = "#33444C"),
         plot.background = element_rect(fill = NA, colour = NA))
 esc_x <- scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 3)])
+tema_g <- tema + theme(text = element_text(size = 14, colour = "#33444C"),
+                       axis.text.x = element_text(size = 11))
 ```
 
 )-----"
@@ -396,7 +424,7 @@ media    <- setNames(fmt(3, pega(3)), un)
 secoleta <- setNames(fmt(2, pega(2)), un)
 corpo <- paste0('<div class="tiles">',
   tile("Amostras coletadas no período", amostras, "roxo"),
-  tile("Média de amostras por SE (recomendado: 4 a 20)", media, "roxo"),
+  tile("Média de amostras por SE (preconizado no PR: 5 por semana)", media, "roxo"),
   tile("SE com coleta de amostras", secoleta, "roxo"),
   '</div><p class="src">Fonte: Sivep-Gripe. Dados agregados gerados em ', gerado, '.</p>')
 emit(card("Coleta de amostras", "roxo", corpo))
@@ -438,7 +466,7 @@ v11 <- setNames(paste0(p11$virus, " ", pct(p11$p)), as.character(p11$unidade))[u
 corpo <- paste0('<div class="tiles">',
   tile("Ind. 10 · Atendimentos por SG sobre consultas gerais (acumulado)", v10, "verde"),
   tile("Ind. 11 · Vírus com maior positividade entre os testados", v11, "verde"),
-  '</div><p class="lbl">Ind. 12 e 13 (circulação viral por semana e por faixa etária): aba Resultado.</p>')
+  '</div><p class="lbl">Ind. 12 e 13 (circulação viral por semana e por faixa etária): aba Circulação viral.</p>')
 emit(card("Resultado | Circulação viral e demanda por SG", "verde", corpo, "1 1 100%"))
 ```
 
@@ -457,39 +485,43 @@ corpo <- paste0('<div class="tiles">',
   '<div class="tile"><p class="lbl b">Indicadores na meta</p><p class="big verde">',
   sum(d$classe %in% na_meta), ' de ', nrow(d), '</p></div>',
   '<div class="tile"><p class="lbl b">Média de amostras por SE</p><p class="big verde">',
-  fmt(3, d$valor[d$indicador == 3][1]), '</p><p class="lbl">Recomendado: 4 a 20</p></div>',
+  fmt(3, d$valor[d$indicador == 3][1]), '</p><p class="lbl">Preconizado no PR: 5 por semana (Caderno do MS: 4 a 20)</p></div>',
   '</div>')
 emit(card(paste0(u, " | Resumo"), "verde", corpo, "1 1 100%"))
 ```
 
-::::: {.sg-row}
-
-:::: {.sg-card style="flex:1 1 420px"}
+::::: {.sg-card}
 ::: {.sg-hd .roxo}
 Amostras coletadas por semana epidemiológica
 :::
 ::: {.sg-body}
 ```{r}
-#| fig-width: 7
-#| fig-height: 3.8
-fichas_se |> filter(unidade == u) |>
-  mutate(se = fator_se(se)) |>
-  ggplot(aes(se, fichas, group = 1)) +
+#| fig-width: 14
+#| fig-height: 3.6
+#| out-width: "100%"
+d_am <- fichas_se |> filter(unidade == u) |>
+  mutate(se = fator_se(se))
+ggplot(d_am, aes(se, fichas, group = 1)) +
+  geom_hline(yintercept = 5, linetype = "dashed", colour = "#8A2E22") +
+  annotate("text", x = levels(d_am$se)[1], y = 5, hjust = 0, vjust = -0.7, size = 4.2, colour = "#8A2E22",
+           label = "Preconizado no Paraná: 5 amostras por semana") +
   geom_line(linewidth = 1, color = "#5B4A8A") +
-  geom_point(size = 2.2, color = "#5B4A8A") +
-  esc_x + labs(x = "Semana epidemiológica", y = "Amostras coletadas") + tema
+  geom_point(size = 2.4, color = "#5B4A8A") +
+  expand_limits(y = c(0, 6)) +
+  labs(x = "Semana epidemiológica", y = "Amostras coletadas") + tema_g
 ```
 :::
-::::
+:::::
 
-:::: {.sg-card style="flex:1.4 1 520px"}
+::::: {.sg-card}
 ::: {.sg-hd .azul}
 Indicador por semana epidemiológica
 :::
 ::: {.sg-body}
 ```{r}
-#| fig-width: 9
-#| fig-height: 3.8
+#| fig-width: 14
+#| fig-height: 4.6
+#| out-width: "100%"
 d <- ind_se |> filter(unidade == u) |>
   mutate(classe = classificar(indicador, valor),
          se = fator_se(se),
@@ -497,15 +529,13 @@ d <- ind_se |> filter(unidade == u) |>
                       levels = rev(paste0("Ind. ", sort(unique(indicador))))))
 ggplot(d, aes(se, ind, fill = classe)) +
   geom_tile(color = "white", linewidth = 0.5) +
-  (if (n_distinct(d$se) <= 16)
-     geom_text(aes(label = fmt0(indicador, valor), color = classe), size = 3.2)) +
+  (if (n_distinct(d$se) <= 60)
+     geom_text(aes(label = fmt0(indicador, valor), color = classe), size = 3)) +
   scale_fill_manual(values = cores, name = NULL) +
   scale_color_manual(values = cor_texto, guide = "none") +
-  esc_x + labs(x = "Semana epidemiológica", y = NULL) + tema
+  labs(x = "Semana epidemiológica", y = NULL) + tema_g
 ```
 :::
-::::
-
 :::::
 
 ```{r}
@@ -525,43 +555,383 @@ emit(card(paste0(u, " | Detalhe do período"), "azul", tab, "1 1 100%"))
 pagina_resultado <- r"-----(
 ## Resultado
 
-::::: {.sg-row}
-
-:::: {.sg-card style="flex:1 1 460px"}
+::::: {.sg-card}
 ::: {.sg-hd .verde}
 Ind. 10 · Casos de SG sobre consultas gerais, por SE
 :::
 ::: {.sg-body}
 ```{r}
-#| fig-width: 7
+#| fig-width: 14
 #| fig-height: 3.8
+#| out-width: "100%"
 r_prop |>
   mutate(prop = atend_sg / atend_gerais, se = fator_se(se)) |>
   ggplot(aes(se, prop, group = unidade, color = unidade)) +
   geom_line(linewidth = 1) + geom_point(size = 2) +
   scale_y_continuous(labels = label_percent(accuracy = 0.1, decimal.mark = ",")) +
   scale_color_manual(values = pal_unid, name = NULL) +
-  esc_x + labs(x = "Semana epidemiológica", y = "Atendimentos SG / gerais") + tema
+  labs(x = "Semana epidemiológica", y = "Atendimentos SG / gerais") + tema_g
 ```
 :::
-::::
+:::::
 
-:::: {.sg-card style="flex:1 1 460px"}
+::::: {.sg-card}
 ::: {.sg-hd .verde}
 Ind. 11 · Positividade por vírus no período
 :::
 ::: {.sg-body}
 ```{r}
-#| fig-width: 7
+#| fig-width: 14
 #| fig-height: 3.8
+#| out-width: "100%"
 r_pos |>
   mutate(pos = positivos / testados) |>
   ggplot(aes(virus, pos, fill = unidade)) +
   geom_col(position = position_dodge(width = 0.7), width = 0.6) +
   scale_y_continuous(labels = label_percent(decimal.mark = ",")) +
   scale_fill_manual(values = pal_unid, name = NULL) +
-  labs(x = NULL, y = "Positividade") + tema +
+  labs(x = NULL, y = "Positividade") + tema_g
+```
+:::
+:::::
+
+)-----"
+
+pagina_circulacao <- r"-----(
+## Circulação viral
+
+```{r}
+#| output: asis
+ult <- tail(se_todas, 4)
+rot <- function(x) sprintf("%02d", x %% 100)
+lab_ult <- paste0("SE ", rot(ult[1]), " a ", rot(ult[length(ult)]))
+blocos <- vapply(un, function(u) {
+  d <- vse_c |> filter(unidade == u, se %in% ult) |>
+    group_by(virus) |> summarise(n = sum(n), .groups = "drop") |> arrange(desc(n))
+  tot <- sum(d$n)
+  if (tot == 0)
+    return(paste0('<div class="tile"><p class="lbl b">', esc(u),
+                  '</p><p class="lbl">Nenhum vírus identificado nas ', lab_ult, '.</p></div>'))
+  d <- head(d[d$n > 0, ], 4)
+  vals <- setNames(
+    paste0(pct(d$n / tot), ' <span style="font-size:13px;font-weight:400">(', d$n, ')</span>'),
+    as.character(d$virus))
+  tile(paste0(u, " · ", tot, " vírus identificados nas ", lab_ult), vals, "verde")
+}, character(1))
+emit(card("Circulação viral | Últimas 4 semanas epidemiológicas", "verde",
+          paste0('<div class="tiles">', paste0(blocos, collapse = ""), '</div>',
+                 '<p class="src">Percentual sobre os vírus identificados nas últimas 4 SE; entre parênteses, o número de vírus.</p>'),
+          "1 1 100%"))
+```
+
+::::: {.sg-card}
+::: {.sg-hd .azul}
+Vírus identificados por semana epidemiológica
+:::
+::: {.sg-body}
+```{r}
+#| fig-width: 14
+#| fig-height: 6
+#| out-width: "100%"
+vse_c |> mutate(se = fator_se(se)) |>
+  ggplot(aes(se, n, fill = virus)) +
+  geom_col(width = 0.8) + facet_wrap(~unidade, ncol = 1) +
+  scale_fill_manual(values = cores_virus(vse_c$virus), name = NULL) +
+  labs(x = "Semana epidemiológica", y = "Vírus identificados") + tema_g
+```
+:::
+:::::
+
+::::: {.sg-card}
+::: {.sg-hd .azul}
+Composição por semana epidemiológica (% dos vírus identificados)
+:::
+::: {.sg-body}
+```{r}
+#| fig-width: 14
+#| fig-height: 6
+#| out-width: "100%"
+vse_c |> mutate(se = fator_se(se)) |>
+  ggplot(aes(se, n, fill = virus)) +
+  geom_col(position = "fill", width = 0.8) + facet_wrap(~unidade, ncol = 1) +
+  scale_y_continuous(labels = label_percent()) +
+  scale_fill_manual(values = cores_virus(vse_c$virus), name = NULL) +
+  labs(x = "Semana epidemiológica", y = "% dos vírus identificados") + tema_g
+```
+:::
+:::::
+
+::::: {.sg-card}
+::: {.sg-hd .verde}
+Comportamento de cada vírus ao longo das semanas (escala própria em cada painel)
+:::
+::: {.sg-body}
+```{r}
+#| fig-width: 14
+#| fig-height: 8
+#| out-width: "100%"
+vse_c |> mutate(se = fator_se(se)) |>
+  ggplot(aes(se, n, group = unidade, colour = unidade)) +
+  geom_line(linewidth = 1) +
+  facet_wrap(~virus, ncol = 2, scales = "free_y") +
+  scale_colour_manual(values = pal_unid, name = NULL) +
+  scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 4)]) +
+  labs(x = "Semana epidemiológica", y = "Vírus identificados") + tema_g
+```
+:::
+:::::
+
+::::: {.sg-card}
+::: {.sg-hd .azul}
+Mapa de calor: vírus por semana epidemiológica
+:::
+::: {.sg-body}
+```{r}
+#| fig-width: 14
+#| fig-height: 6
+#| out-width: "100%"
+vse_c |>
+  mutate(se = fator_se(se), virus = factor(virus, levels = rev(sort(unique(virus))))) |>
+  ggplot(aes(se, virus, fill = n)) +
+  geom_tile(colour = "white", linewidth = 0.4) +
+  geom_text(aes(label = ifelse(n > 0, n, ""), colour = n > 0.6 * max(n)), size = 3) +
+  facet_wrap(~unidade, ncol = 1) +
+  scale_fill_gradient(low = "#E8EFF6", high = "#1B3A5C", name = "Vírus") +
+  scale_colour_manual(values = c(`FALSE` = "#1A2B33", `TRUE` = "#FFFFFF"), guide = "none") +
+  labs(x = "Semana epidemiológica", y = NULL) + tema_g
+```
+:::
+:::::
+
+::::: {.sg-row}
+
+:::: {.sg-card style="flex:1 1 460px"}
+::: {.sg-hd .azul}
+Faixa etária · número de vírus identificados
+:::
+::: {.sg-body}
+```{r}
+#| fig-width: 7
+#| fig-height: 5
+r_vfx |>
+  ggplot(aes(faixa_etaria, n, fill = virus)) +
+  geom_col(width = 0.7) + facet_wrap(~unidade, ncol = 1) +
+  scale_fill_manual(values = cores_virus(r_vfx$virus), name = NULL) +
+  labs(x = "Faixa etária", y = "Vírus identificados") + tema +
   theme(axis.text.x = element_text(angle = 30, hjust = 1))
+```
+:::
+::::
+
+:::: {.sg-card style="flex:1 1 460px"}
+::: {.sg-hd .azul}
+Faixa etária · composição (% dos vírus identificados)
+:::
+::: {.sg-body}
+```{r}
+#| fig-width: 7
+#| fig-height: 5
+r_vfx |>
+  ggplot(aes(faixa_etaria, n, fill = virus)) +
+  geom_col(position = "fill", width = 0.7) + facet_wrap(~unidade, ncol = 1) +
+  scale_y_continuous(labels = label_percent()) +
+  scale_fill_manual(values = cores_virus(r_vfx$virus), name = NULL) +
+  labs(x = "Faixa etária", y = "% dos vírus identificados") + tema +
+  theme(axis.text.x = element_text(angle = 30, hjust = 1))
+```
+:::
+::::
+
+:::::
+
+)-----"
+
+pagina_caracterizacao <- r"-----(
+## Caracterização epidemiológica
+
+```{r}
+#| output: asis
+arq_cat <- file.path(pasta, "caracterizacao_categorica.csv")
+arq_bin <- file.path(pasta, "caracterizacao_binaria.csv")
+arq_sub <- file.path(pasta, "caracterizacao_subtipos.csv")
+tem_car <- all(file.exists(arq_cat, arq_bin, arq_sub))
+if (tem_car) {
+  car_cat <- ler("caracterizacao_categorica.csv") |> ordenar()
+  car_bin <- ler("caracterizacao_binaria.csv") |> ordenar()
+  car_sub <- ler("caracterizacao_subtipos.csv") |> ordenar()
+  emit(paste0('<p class="src">População: casos de SG com amostra coletada nas unidades sentinelas, ',
+              'acumulado do ano. Não são todos os casos de SG atendidos. ',
+              'Contagens de 1 a 4 casos aparecem como "&lt;5".</p>'))
+} else {
+  emit(card("Dados ainda não gerados", "vermelho",
+            paste0('<p>Rode <code>Rscript preparar_caracterizacao.R</code> na pasta do projeto ',
+                   'para criar os arquivos <code>caracterizacao_*.csv</code> em ',
+                   '<code>dados_agregados/</code> e gere o painel de novo.</p>'), "1 1 100%"))
+}
+```
+
+```{r}
+#| output: asis
+#| eval: !expr tem_car
+perfil <- vapply(un, function(u) {
+  s <- car_cat |> filter(unidade == u, virus == "Todos")
+  tot <- s$n_total[1]
+  g <- function(v, c) {
+    x <- s$n[s$variavel == v & s$categoria == c]
+    if (length(x) == 0 || is.na(x)) "<5" else pct(x / tot)
+  }
+  vac <- car_bin |> filter(unidade == u, virus == "Todos", variavel == "Vacina contra influenza")
+  vv <- if (nrow(vac) == 0 || is.na(vac$n_sim) || vac$n_validos == 0) "<5" else pct(vac$n_sim / vac$n_validos)
+  tile(paste0(u, " · ", num(tot), " casos com amostra"),
+       c("Feminino" = g("Sexo", "Feminino"),
+         "60 anos ou mais" = g("Faixa etária", "60 anos ou mais"),
+         "Vacinados contra influenza" = vv), "verde")
+}, character(1))
+emit(card("Perfil dos casos com amostra", "verde",
+          paste0('<div class="tiles">', paste0(perfil, collapse = ""), '</div>',
+                 '<p class="src">Vacina: percentual entre os casos com informação (sim ou não).</p>'),
+          "1 1 100%"))
+```
+
+```{r}
+#| eval: !expr tem_car
+# Funções dos gráficos desta aba
+ordem_cat <- list(
+  `Sexo` = c("Feminino", "Masculino", "Ignorado"),
+  `Faixa etária` = c(niveis_faixa, "Ignorado"),
+  `Raça/cor` = c("Branca", "Preta", "Amarela", "Parda", "Indígena", "Ignorado"),
+  `Zona de residência` = c("Urbana", "Rural", "Periurbana", "Ignorado"),
+  `Residência` = c("Mesmo município da unidade", "Outro município", "Ignorado"),
+  `Oportunidade da coleta` = c("0 a 2 dias", "3 a 7 dias", "8 a 10 dias",
+                               "Mais de 10 dias", "Sem data válida"))
+barras_cat <- function(var, cor = "#1B3A5C") {
+  d <- car_cat |> filter(variavel == var, virus == "Todos") |>
+    mutate(categoria = factor(categoria, levels = rev(ordem_cat[[var]])),
+           p = ifelse(n_total > 0, replace_na(n, 0) / n_total, 0),
+           rot = ifelse(is.na(n), "<5", paste0(format(round(100 * p), trim = TRUE), "% (", n, ")")))
+  ggplot(d, aes(p, categoria)) +
+    geom_col(fill = cor, width = 0.7) +
+    geom_text(aes(label = rot), hjust = -0.1, size = 3.6, colour = "#1A2B33") +
+    facet_wrap(~unidade, ncol = 2) +
+    scale_x_continuous(labels = label_percent(), expand = expansion(mult = c(0, 0.35))) +
+    labs(x = "% dos casos com amostra", y = NULL) + tema
+}
+barras_bin <- function(grupo, cor = "#1D5C52") {
+  d <- car_bin |> filter(grupo == !!grupo, virus == "Todos", !is.na(n_sim), n_validos > 0) |>
+    mutate(p = n_sim / n_validos)
+  ggplot(d, aes(p, reorder(variavel, p))) +
+    geom_col(fill = cor, width = 0.7) +
+    geom_text(aes(label = paste0(format(round(100 * p, 1), decimal.mark = ",", trim = TRUE),
+                                 "% (", n_sim, "/", n_validos, ")")),
+              hjust = -0.1, size = 3.4, colour = "#1A2B33") +
+    facet_wrap(~unidade, ncol = 2) +
+    scale_x_continuous(labels = label_percent(), expand = expansion(mult = c(0, 0.45))) +
+    labs(x = "% entre os casos com informação (sim ou não)", y = NULL) + tema
+}
+```
+
+::::: {.sg-row}
+
+:::: {.sg-card style="flex:1 1 460px"}
+::: {.sg-hd .azul}
+Sexo
+:::
+::: {.sg-body}
+```{r}
+#| eval: !expr tem_car
+#| fig-width: 7
+#| fig-height: 3.2
+barras_cat("Sexo")
+```
+:::
+::::
+
+:::: {.sg-card style="flex:1 1 460px"}
+::: {.sg-hd .azul}
+Faixa etária
+:::
+::: {.sg-body}
+```{r}
+#| eval: !expr tem_car
+#| fig-width: 7
+#| fig-height: 4.6
+barras_cat("Faixa etária")
+```
+:::
+::::
+
+:::::
+
+::::: {.sg-card}
+::: {.sg-hd .roxo}
+Fatores de risco e condições (casos com informação)
+:::
+::: {.sg-body}
+```{r}
+#| eval: !expr tem_car
+#| fig-width: 14
+#| fig-height: 6.5
+#| out-width: "100%"
+barras_bin("Fatores de risco", "#5B4A8A")
+```
+:::
+:::::
+
+::::: {.sg-card}
+::: {.sg-hd .roxo}
+Fatores de risco por vírus (% entre os casos com informação; células com menos de 5 casos em branco)
+:::
+::: {.sg-body}
+```{r}
+#| eval: !expr tem_car
+#| fig-width: 14
+#| fig-height: 6
+#| out-width: "100%"
+d <- car_bin |> filter(grupo == "Fatores de risco", virus != "Todos",
+                       !is.na(n_sim), n_validos >= 5) |>
+  mutate(p = n_sim / n_validos)
+if (nrow(d) > 0) {
+  ggplot(d, aes(virus, variavel, fill = p)) +
+    geom_tile(colour = "white", linewidth = 0.4) +
+    geom_text(aes(label = paste0(round(100 * p), "%"), colour = p > 0.5 * max(p)), size = 3) +
+    facet_wrap(~unidade, ncol = 1) +
+    scale_fill_gradient(low = "#EEEAF5", high = "#5B4A8A", labels = label_percent(), name = "%") +
+    scale_colour_manual(values = c(`FALSE` = "#1A2B33", `TRUE` = "#FFFFFF"), guide = "none") +
+    labs(x = NULL, y = NULL) + tema_g +
+    theme(axis.text.x = element_text(angle = 30, hjust = 1))
+} else {
+  cat("Sem células com 5 casos ou mais para este gráfico.")
+}
+```
+:::
+:::::
+
+::::: {.sg-row}
+
+:::: {.sg-card style="flex:1 1 460px"}
+::: {.sg-hd .verde}
+Sintomas
+:::
+::: {.sg-body}
+```{r}
+#| eval: !expr tem_car
+#| fig-width: 7
+#| fig-height: 4.2
+barras_bin("Sintomas")
+```
+:::
+::::
+
+:::: {.sg-card style="flex:1 1 460px"}
+::: {.sg-hd .verde}
+Vacina, antiviral e contato com animais
+:::
+::: {.sg-body}
+```{r}
+#| eval: !expr tem_car
+#| fig-width: 7
+#| fig-height: 4.2
+barras_bin("Vacina, antiviral e exposição")
 ```
 :::
 ::::
@@ -570,46 +940,88 @@ r_pos |>
 
 ::::: {.sg-row}
 
-:::: {.sg-card style="flex:1.4 1 520px"}
+:::: {.sg-card style="flex:1 1 460px"}
 ::: {.sg-hd .azul}
-Ind. 12 · Circulação viral por SE de início dos sintomas
+Raça/cor
 :::
 ::: {.sg-body}
 ```{r}
-#| fig-width: 9
-#| fig-height: 5
-r_vse |> mutate(se = fator_se(se)) |>
-  ggplot(aes(se, n, fill = virus)) +
-  geom_col(width = 0.8) + facet_wrap(~unidade, ncol = 1) +
-  scale_fill_manual(values = rep_len(pal_virus, n_distinct(r_vse$virus)), name = NULL) +
-  esc_x + labs(x = "Semana epidemiológica", y = "Casos positivos") + tema
-```
-:::
-::::
-
-:::: {.sg-card style="flex:1 1 420px"}
-::: {.sg-hd .azul}
-Ind. 13 · Circulação viral por faixa etária
-:::
-::: {.sg-body}
-```{r}
+#| eval: !expr tem_car
 #| fig-width: 7
-#| fig-height: 5
-niveis_faixa <- c("Menor de 1 ano", "1 a 4 anos", "5 a 19 anos", "20 a 39 anos",
-                  "40 a 59 anos", "60 anos ou mais")
-niveis_faixa <- c(intersect(niveis_faixa, unique(r_vfx$faixa_etaria)),
-                  setdiff(unique(r_vfx$faixa_etaria), niveis_faixa))
-r_vfx |>
-  mutate(faixa_etaria = factor(faixa_etaria, levels = niveis_faixa)) |>
-  ggplot(aes(faixa_etaria, n, fill = virus)) +
-  geom_col(width = 0.7) + facet_wrap(~unidade, ncol = 1) +
-  scale_fill_manual(values = rep_len(pal_virus, n_distinct(r_vfx$virus)), name = NULL) +
-  labs(x = "Faixa etária", y = "Casos positivos") + tema +
-  theme(axis.text.x = element_text(angle = 30, hjust = 1))
+#| fig-height: 4.2
+barras_cat("Raça/cor")
 ```
 :::
 ::::
 
+:::: {.sg-card style="flex:1 1 460px"}
+::: {.sg-hd .azul}
+Residência e zona
+:::
+::: {.sg-body}
+```{r}
+#| eval: !expr tem_car
+#| fig-width: 7
+#| fig-height: 2.6
+barras_cat("Residência")
+```
+```{r}
+#| eval: !expr tem_car
+#| fig-width: 7
+#| fig-height: 3.2
+barras_cat("Zona de residência")
+```
+:::
+::::
+
+:::::
+
+::::: {.sg-card}
+::: {.sg-hd .azul}
+Oportunidade da coleta: dias do início dos sintomas até a coleta (NT 9: preferencialmente do 3º ao 7º dia)
+:::
+::: {.sg-body}
+```{r}
+#| eval: !expr tem_car
+#| fig-width: 14
+#| fig-height: 3.2
+#| out-width: "100%"
+barras_cat("Oportunidade da coleta", "#B45309")
+```
+:::
+:::::
+
+::::: {.sg-card}
+::: {.sg-hd .verde}
+Influenza por tipo e subtipo, por semana epidemiológica de início dos sintomas
+:::
+::: {.sg-body}
+```{r}
+#| eval: !expr tem_car
+#| fig-width: 14
+#| fig-height: 6
+#| out-width: "100%"
+pal_sub <- c("A(H1N1)pdm09" = "#1D5C52", "A(H3N2)" = "#4F9A8B",
+             "A não subtipado" = "#9AA7AD", "A não subtipável" = "#C8D0D4",
+             "A inconclusivo" = "#B5BFC4", "A outro subtipo" = "#8A9BA3",
+             "A sem informação do subtipo" = "#DDE3E6",
+             "B Victoria" = "#5B4A8A", "B Yamagata" = "#B45309",
+             "B linhagem não realizada" = "#B9B0D3", "B inconclusivo" = "#CFC7E2",
+             "B outra linhagem" = "#8A6FB5", "B sem informação da linhagem" = "#E4DFF0")
+if (nrow(car_sub) > 0) {
+  car_sub |>
+    group_by(unidade, se, subtipo) |> summarise(n = sum(n), .groups = "drop") |>
+    complete(unidade, se = se_todas, subtipo, fill = list(n = 0)) |>
+    mutate(se = fator_se(se)) |>
+    ggplot(aes(se, n, fill = subtipo)) +
+    geom_col(width = 0.8) + facet_wrap(~unidade, ncol = 1) +
+    scale_fill_manual(values = pal_sub, name = NULL) +
+    labs(x = "Semana epidemiológica", y = "Casos de influenza") + tema_g
+} else {
+  cat("Nenhum caso de influenza com amostra no período.")
+}
+```
+:::
 :::::
 
 )-----"
@@ -632,9 +1044,11 @@ Este painel acompanha o desempenho da Vigilância Sentinela de Síndrome Gripal 
 
 **Contagens por semana:** os gráficos e cartões de "amostras coletadas" contam amostras de SG, não o total de fichas notificadas.
 
-**Faixas (indicadores percentuais):** 0% silencioso; 1 a 20% baixíssimo desempenho; 21 a 80% baixo desempenho; 81 a 100% meta atingida. No indicador 7, de 81 a 94% a meta é atingida com ressalva. No indicador 3, a média de 4 a 20 amostras por SE é a faixa recomendada.
+**Faixas (indicadores percentuais):** 0% silencioso; 1 a 20% baixíssimo desempenho; 21 a 80% baixo desempenho; 81 a 100% meta atingida. No indicador 7, de 81 a 94% a meta é atingida com ressalva. No indicador 3, a NT 9 preconiza 5 amostras por semana no Paraná, e o Caderno de Análise do MS classifica de 4 a 20 amostras por SE como faixa recomendada. O painel usa a faixa do Caderno.
 
-**Indicadores:** 1 SE com envio de agregado; 2 SE com coleta; 3 média de amostras por SE; 4 homogeneidade do envio; 5 definição de caso; 6 completude de raça/cor, escolaridade e antiviral; 7 amostras processadas por RT-PCR; 8 RT-PCR em até 10 dias; 9 casos encerrados em até 60 dias; 14 completude de contato com animais (indicador estadual). Os indicadores 10 a 13 estão na aba Resultado.
+**Indicadores:** 1 SE com envio de agregado; 2 SE com coleta; 3 média de amostras por SE; 4 homogeneidade do envio; 5 definição de caso; 6 completude de raça/cor, escolaridade e antiviral; 7 amostras processadas por RT-PCR; 8 RT-PCR em até 10 dias; 9 casos encerrados em até 60 dias; 14 completude de contato com animais (indicador estadual). Os indicadores 10 e 11 estão na aba Resultado, e os 12 e 13 na aba Circulação viral.
+
+**Caracterização epidemiológica:** descreve os casos de SG com amostra coletada (sexo, faixa etária, raça/cor, residência, fatores de risco, sintomas, vacina, antiviral, oportunidade da coleta e subtipos de influenza). Os dados vêm de `preparar_caracterizacao.R`, que grava só agregados e oculta contagens de 1 a 4 casos. Os rótulos dos códigos seguem o Dicionário de Dados SG de 25/05/2023.
 :::
 :::::
 
@@ -657,7 +1071,8 @@ montar_qmd <- function(unidades) {
   setup <- gsub("{{ORDEM_UNIDADES}}", ordem, cabecalho_e_setup, fixed = TRUE)
   paste0(setup, "\n::: {.sg-wrap}\n", topo_qmd, pagina_resumo,
          paste(paginas_unidade, collapse = "\n"),
-         pagina_resultado, pagina_metodologia, "\n:::\n")
+         pagina_resultado, pagina_circulacao, pagina_caracterizacao,
+         pagina_metodologia, "\n:::\n")
 }
 
 # Dados demo apenas se NÃO existir o arquivo principal (nunca sobrescreve reais)

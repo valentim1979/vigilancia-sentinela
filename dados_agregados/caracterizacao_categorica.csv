@@ -1,0 +1,203 @@
+unidade,variavel,categoria,virus,n,n_total
+UPA Sarandi,Faixa etária,40 a 59 anos,Adenovírus,NA,2
+UPA Sarandi,Faixa etária,60 anos ou mais,Adenovírus,NA,2
+UPA Sarandi,Faixa etária,20 a 39 anos,Influenza A,11,19
+UPA Sarandi,Faixa etária,40 a 59 anos,Influenza A,NA,19
+UPA Sarandi,Faixa etária,5 a 19 anos,Influenza A,NA,19
+UPA Sarandi,Faixa etária,60 anos ou mais,Influenza A,NA,19
+UPA Sarandi,Faixa etária,20 a 39 anos,Influenza B,7,19
+UPA Sarandi,Faixa etária,40 a 59 anos,Influenza B,NA,19
+UPA Sarandi,Faixa etária,5 a 19 anos,Influenza B,6,19
+UPA Sarandi,Faixa etária,Menor de 1 ano,Influenza B,NA,19
+UPA Sarandi,Faixa etária,1 a 4 anos,Metapneumovírus,NA,10
+UPA Sarandi,Faixa etária,20 a 39 anos,Metapneumovírus,NA,10
+UPA Sarandi,Faixa etária,40 a 59 anos,Metapneumovírus,NA,10
+UPA Sarandi,Faixa etária,60 anos ou mais,Metapneumovírus,NA,10
+UPA Sarandi,Faixa etária,1 a 4 anos,Rinovírus,NA,46
+UPA Sarandi,Faixa etária,20 a 39 anos,Rinovírus,24,46
+UPA Sarandi,Faixa etária,40 a 59 anos,Rinovírus,8,46
+UPA Sarandi,Faixa etária,5 a 19 anos,Rinovírus,NA,46
+UPA Sarandi,Faixa etária,60 anos ou mais,Rinovírus,NA,46
+UPA Sarandi,Faixa etária,Menor de 1 ano,Rinovírus,NA,46
+UPA Sarandi,Faixa etária,20 a 39 anos,SARS-CoV-2,NA,8
+UPA Sarandi,Faixa etária,40 a 59 anos,SARS-CoV-2,NA,8
+UPA Sarandi,Faixa etária,5 a 19 anos,SARS-CoV-2,NA,8
+UPA Sarandi,Faixa etária,60 anos ou mais,SARS-CoV-2,NA,8
+UPA Sarandi,Faixa etária,1 a 4 anos,Todos,11,221
+UPA Sarandi,Faixa etária,20 a 39 anos,Todos,79,221
+UPA Sarandi,Faixa etária,40 a 59 anos,Todos,45,221
+UPA Sarandi,Faixa etária,5 a 19 anos,Todos,39,221
+UPA Sarandi,Faixa etária,60 anos ou mais,Todos,39,221
+UPA Sarandi,Faixa etária,Menor de 1 ano,Todos,8,221
+UPA Sarandi,Faixa etária,1 a 4 anos,VSR,NA,9
+UPA Sarandi,Faixa etária,20 a 39 anos,VSR,NA,9
+UPA Sarandi,Faixa etária,40 a 59 anos,VSR,NA,9
+UPA Sarandi,Faixa etária,Menor de 1 ano,VSR,NA,9
+UPA Sarandi,Oportunidade da coleta,3 a 7 dias,Adenovírus,NA,2
+UPA Sarandi,Oportunidade da coleta,0 a 2 dias,Influenza A,9,19
+UPA Sarandi,Oportunidade da coleta,3 a 7 dias,Influenza A,10,19
+UPA Sarandi,Oportunidade da coleta,0 a 2 dias,Influenza B,6,19
+UPA Sarandi,Oportunidade da coleta,3 a 7 dias,Influenza B,13,19
+UPA Sarandi,Oportunidade da coleta,0 a 2 dias,Metapneumovírus,NA,10
+UPA Sarandi,Oportunidade da coleta,3 a 7 dias,Metapneumovírus,NA,10
+UPA Sarandi,Oportunidade da coleta,0 a 2 dias,Rinovírus,16,46
+UPA Sarandi,Oportunidade da coleta,3 a 7 dias,Rinovírus,30,46
+UPA Sarandi,Oportunidade da coleta,0 a 2 dias,SARS-CoV-2,NA,8
+UPA Sarandi,Oportunidade da coleta,3 a 7 dias,SARS-CoV-2,NA,8
+UPA Sarandi,Oportunidade da coleta,0 a 2 dias,Todos,78,221
+UPA Sarandi,Oportunidade da coleta,3 a 7 dias,Todos,133,221
+UPA Sarandi,Oportunidade da coleta,8 a 10 dias,Todos,5,221
+UPA Sarandi,Oportunidade da coleta,Mais de 10 dias,Todos,NA,221
+UPA Sarandi,Oportunidade da coleta,Sem data válida,Todos,NA,221
+UPA Sarandi,Oportunidade da coleta,0 a 2 dias,VSR,NA,9
+UPA Sarandi,Oportunidade da coleta,3 a 7 dias,VSR,NA,9
+UPA Sarandi,Raça/cor,Branca,Adenovírus,NA,2
+UPA Sarandi,Raça/cor,Branca,Influenza A,13,19
+UPA Sarandi,Raça/cor,Parda,Influenza A,6,19
+UPA Sarandi,Raça/cor,Amarela,Influenza B,NA,19
+UPA Sarandi,Raça/cor,Branca,Influenza B,NA,19
+UPA Sarandi,Raça/cor,Parda,Influenza B,9,19
+UPA Sarandi,Raça/cor,Branca,Metapneumovírus,NA,10
+UPA Sarandi,Raça/cor,Parda,Metapneumovírus,5,10
+UPA Sarandi,Raça/cor,Preta,Metapneumovírus,NA,10
+UPA Sarandi,Raça/cor,Amarela,Rinovírus,NA,46
+UPA Sarandi,Raça/cor,Branca,Rinovírus,22,46
+UPA Sarandi,Raça/cor,Parda,Rinovírus,19,46
+UPA Sarandi,Raça/cor,Preta,Rinovírus,NA,46
+UPA Sarandi,Raça/cor,Branca,SARS-CoV-2,5,8
+UPA Sarandi,Raça/cor,Parda,SARS-CoV-2,NA,8
+UPA Sarandi,Raça/cor,Preta,SARS-CoV-2,NA,8
+UPA Sarandi,Raça/cor,Amarela,Todos,NA,221
+UPA Sarandi,Raça/cor,Branca,Todos,130,221
+UPA Sarandi,Raça/cor,Parda,Todos,77,221
+UPA Sarandi,Raça/cor,Preta,Todos,NA,221
+UPA Sarandi,Raça/cor,Branca,VSR,NA,9
+UPA Sarandi,Raça/cor,Parda,VSR,NA,9
+UPA Sarandi,Residência,Mesmo município da unidade,Adenovírus,NA,2
+UPA Sarandi,Residência,Mesmo município da unidade,Influenza A,19,19
+UPA Sarandi,Residência,Mesmo município da unidade,Influenza B,19,19
+UPA Sarandi,Residência,Mesmo município da unidade,Metapneumovírus,10,10
+UPA Sarandi,Residência,Mesmo município da unidade,Rinovírus,NA,46
+UPA Sarandi,Residência,Outro município,Rinovírus,NA,46
+UPA Sarandi,Residência,Mesmo município da unidade,SARS-CoV-2,8,8
+UPA Sarandi,Residência,Mesmo município da unidade,Todos,NA,221
+UPA Sarandi,Residência,Outro município,Todos,NA,221
+UPA Sarandi,Residência,Mesmo município da unidade,VSR,9,9
+UPA Sarandi,Sexo,Masculino,Adenovírus,NA,2
+UPA Sarandi,Sexo,Feminino,Influenza A,13,19
+UPA Sarandi,Sexo,Masculino,Influenza A,6,19
+UPA Sarandi,Sexo,Feminino,Influenza B,10,19
+UPA Sarandi,Sexo,Masculino,Influenza B,9,19
+UPA Sarandi,Sexo,Feminino,Metapneumovírus,NA,10
+UPA Sarandi,Sexo,Masculino,Metapneumovírus,NA,10
+UPA Sarandi,Sexo,Feminino,Rinovírus,22,46
+UPA Sarandi,Sexo,Masculino,Rinovírus,24,46
+UPA Sarandi,Sexo,Feminino,SARS-CoV-2,NA,8
+UPA Sarandi,Sexo,Masculino,SARS-CoV-2,NA,8
+UPA Sarandi,Sexo,Feminino,Todos,117,221
+UPA Sarandi,Sexo,Masculino,Todos,104,221
+UPA Sarandi,Sexo,Feminino,VSR,NA,9
+UPA Sarandi,Sexo,Masculino,VSR,NA,9
+UPA Sarandi,Zona de residência,Urbana,Adenovírus,NA,2
+UPA Sarandi,Zona de residência,Urbana,Influenza A,19,19
+UPA Sarandi,Zona de residência,Urbana,Influenza B,19,19
+UPA Sarandi,Zona de residência,Urbana,Metapneumovírus,10,10
+UPA Sarandi,Zona de residência,Ignorado,Rinovírus,NA,46
+UPA Sarandi,Zona de residência,Urbana,Rinovírus,NA,46
+UPA Sarandi,Zona de residência,Urbana,SARS-CoV-2,8,8
+UPA Sarandi,Zona de residência,Ignorado,Todos,NA,221
+UPA Sarandi,Zona de residência,Urbana,Todos,NA,221
+UPA Sarandi,Zona de residência,Urbana,VSR,9,9
+UPA Zona Sul,Faixa etária,20 a 39 anos,Influenza A,9,13
+UPA Zona Sul,Faixa etária,40 a 59 anos,Influenza A,NA,13
+UPA Zona Sul,Faixa etária,5 a 19 anos,Influenza A,NA,13
+UPA Zona Sul,Faixa etária,60 anos ou mais,Influenza A,NA,13
+UPA Zona Sul,Faixa etária,20 a 39 anos,Influenza B,9,20
+UPA Zona Sul,Faixa etária,40 a 59 anos,Influenza B,NA,20
+UPA Zona Sul,Faixa etária,5 a 19 anos,Influenza B,6,20
+UPA Zona Sul,Faixa etária,60 anos ou mais,Influenza B,NA,20
+UPA Zona Sul,Faixa etária,20 a 39 anos,Metapneumovírus,NA,6
+UPA Zona Sul,Faixa etária,40 a 59 anos,Metapneumovírus,NA,6
+UPA Zona Sul,Faixa etária,5 a 19 anos,Metapneumovírus,NA,6
+UPA Zona Sul,Faixa etária,60 anos ou mais,Metapneumovírus,NA,6
+UPA Zona Sul,Faixa etária,20 a 39 anos,Rinovírus,23,45
+UPA Zona Sul,Faixa etária,40 a 59 anos,Rinovírus,NA,45
+UPA Zona Sul,Faixa etária,5 a 19 anos,Rinovírus,NA,45
+UPA Zona Sul,Faixa etária,60 anos ou mais,Rinovírus,12,45
+UPA Zona Sul,Faixa etária,20 a 39 anos,SARS-CoV-2,NA,15
+UPA Zona Sul,Faixa etária,40 a 59 anos,SARS-CoV-2,6,15
+UPA Zona Sul,Faixa etária,5 a 19 anos,SARS-CoV-2,NA,15
+UPA Zona Sul,Faixa etária,60 anos ou mais,SARS-CoV-2,NA,15
+UPA Zona Sul,Faixa etária,20 a 39 anos,Todos,90,217
+UPA Zona Sul,Faixa etária,40 a 59 anos,Todos,51,217
+UPA Zona Sul,Faixa etária,5 a 19 anos,Todos,20,217
+UPA Zona Sul,Faixa etária,60 anos ou mais,Todos,56,217
+UPA Zona Sul,Faixa etária,20 a 39 anos,VSR,NA,7
+UPA Zona Sul,Faixa etária,40 a 59 anos,VSR,NA,7
+UPA Zona Sul,Faixa etária,60 anos ou mais,VSR,NA,7
+UPA Zona Sul,Oportunidade da coleta,0 a 2 dias,Influenza A,5,13
+UPA Zona Sul,Oportunidade da coleta,3 a 7 dias,Influenza A,8,13
+UPA Zona Sul,Oportunidade da coleta,0 a 2 dias,Influenza B,NA,20
+UPA Zona Sul,Oportunidade da coleta,3 a 7 dias,Influenza B,NA,20
+UPA Zona Sul,Oportunidade da coleta,3 a 7 dias,Metapneumovírus,6,6
+UPA Zona Sul,Oportunidade da coleta,0 a 2 dias,Rinovírus,19,45
+UPA Zona Sul,Oportunidade da coleta,3 a 7 dias,Rinovírus,26,45
+UPA Zona Sul,Oportunidade da coleta,0 a 2 dias,SARS-CoV-2,8,15
+UPA Zona Sul,Oportunidade da coleta,3 a 7 dias,SARS-CoV-2,7,15
+UPA Zona Sul,Oportunidade da coleta,0 a 2 dias,Todos,71,217
+UPA Zona Sul,Oportunidade da coleta,3 a 7 dias,Todos,146,217
+UPA Zona Sul,Oportunidade da coleta,3 a 7 dias,VSR,7,7
+UPA Zona Sul,Raça/cor,Amarela,Influenza A,NA,13
+UPA Zona Sul,Raça/cor,Branca,Influenza A,6,13
+UPA Zona Sul,Raça/cor,Parda,Influenza A,NA,13
+UPA Zona Sul,Raça/cor,Preta,Influenza A,NA,13
+UPA Zona Sul,Raça/cor,Amarela,Influenza B,NA,20
+UPA Zona Sul,Raça/cor,Branca,Influenza B,14,20
+UPA Zona Sul,Raça/cor,Parda,Influenza B,NA,20
+UPA Zona Sul,Raça/cor,Preta,Influenza B,NA,20
+UPA Zona Sul,Raça/cor,Branca,Metapneumovírus,NA,6
+UPA Zona Sul,Raça/cor,Preta,Metapneumovírus,NA,6
+UPA Zona Sul,Raça/cor,Amarela,Rinovírus,NA,45
+UPA Zona Sul,Raça/cor,Branca,Rinovírus,33,45
+UPA Zona Sul,Raça/cor,Parda,Rinovírus,10,45
+UPA Zona Sul,Raça/cor,Preta,Rinovírus,NA,45
+UPA Zona Sul,Raça/cor,Branca,SARS-CoV-2,8,15
+UPA Zona Sul,Raça/cor,Parda,SARS-CoV-2,7,15
+UPA Zona Sul,Raça/cor,Amarela,Todos,NA,217
+UPA Zona Sul,Raça/cor,Branca,Todos,149,217
+UPA Zona Sul,Raça/cor,Parda,Todos,52,217
+UPA Zona Sul,Raça/cor,Preta,Todos,NA,217
+UPA Zona Sul,Raça/cor,Branca,VSR,7,7
+UPA Zona Sul,Residência,Mesmo município da unidade,Influenza A,13,13
+UPA Zona Sul,Residência,Mesmo município da unidade,Influenza B,NA,20
+UPA Zona Sul,Residência,Outro município,Influenza B,NA,20
+UPA Zona Sul,Residência,Mesmo município da unidade,Metapneumovírus,6,6
+UPA Zona Sul,Residência,Mesmo município da unidade,Rinovírus,NA,45
+UPA Zona Sul,Residência,Outro município,Rinovírus,NA,45
+UPA Zona Sul,Residência,Mesmo município da unidade,SARS-CoV-2,15,15
+UPA Zona Sul,Residência,Mesmo município da unidade,Todos,212,217
+UPA Zona Sul,Residência,Outro município,Todos,5,217
+UPA Zona Sul,Residência,Mesmo município da unidade,VSR,7,7
+UPA Zona Sul,Sexo,Feminino,Influenza A,NA,13
+UPA Zona Sul,Sexo,Masculino,Influenza A,NA,13
+UPA Zona Sul,Sexo,Feminino,Influenza B,13,20
+UPA Zona Sul,Sexo,Masculino,Influenza B,7,20
+UPA Zona Sul,Sexo,Feminino,Metapneumovírus,NA,6
+UPA Zona Sul,Sexo,Masculino,Metapneumovírus,NA,6
+UPA Zona Sul,Sexo,Feminino,Rinovírus,27,45
+UPA Zona Sul,Sexo,Masculino,Rinovírus,18,45
+UPA Zona Sul,Sexo,Feminino,SARS-CoV-2,8,15
+UPA Zona Sul,Sexo,Masculino,SARS-CoV-2,7,15
+UPA Zona Sul,Sexo,Feminino,Todos,135,217
+UPA Zona Sul,Sexo,Masculino,Todos,82,217
+UPA Zona Sul,Sexo,Feminino,VSR,NA,7
+UPA Zona Sul,Sexo,Masculino,VSR,NA,7
+UPA Zona Sul,Zona de residência,Urbana,Influenza A,13,13
+UPA Zona Sul,Zona de residência,Ignorado,Influenza B,NA,20
+UPA Zona Sul,Zona de residência,Urbana,Influenza B,NA,20
+UPA Zona Sul,Zona de residência,Urbana,Metapneumovírus,6,6
+UPA Zona Sul,Zona de residência,Urbana,Rinovírus,45,45
+UPA Zona Sul,Zona de residência,Urbana,SARS-CoV-2,15,15
+UPA Zona Sul,Zona de residência,Ignorado,Todos,NA,217
+UPA Zona Sul,Zona de residência,Urbana,Todos,NA,217
+UPA Zona Sul,Zona de residência,Urbana,VSR,7,7

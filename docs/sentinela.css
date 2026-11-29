@@ -34,10 +34,11 @@ body{margin:0;background:#F4F6F7;font-family:Inter,system-ui,sans-serif;color:#1
 .yr{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:6px}
 .yr b{display:block;font-size:20px}
 .yr span{font-size:13px;color:#33444C}
-.verde{color:#1D5C52}
-.azul{color:#1B3A5C}
-.roxo{color:#4A3A78}
-.vermelho{color:#8A2E22}
+.sg-wrap .big.verde,.sg-wrap .mid.verde,.sg-wrap b.verde{color:#1D5C52}
+.sg-wrap .big.azul,.sg-wrap .mid.azul,.sg-wrap b.azul{color:#1B3A5C}
+.sg-wrap .big.roxo,.sg-wrap .mid.roxo,.sg-wrap b.roxo{color:#4A3A78}
+.sg-wrap .big.vermelho,.sg-wrap .mid.vermelho,.sg-wrap b.vermelho{color:#8A2E22}
+.sg-wrap .sg-hd,.sg-wrap .sg-hd p{color:#fff}
 .sg-body.verde .lbl,.sg-body.azul .lbl,.sg-body.roxo .lbl{color:#33444C}
 .sg-body.vermelho .lbl{color:#5E1F17}
 .sg-tb{width:100%;border-collapse:collapse;font-size:15px}

@@ -1,0 +1,316 @@
+unidade,grupo,variavel,virus,n_sim,n_validos
+UPA Sarandi,Fatores de risco,Gestante,Adenovírus,0,0
+UPA Sarandi,Fatores de risco,Gestante,Influenza A,0,12
+UPA Sarandi,Fatores de risco,Gestante,Influenza B,0,8
+UPA Sarandi,Fatores de risco,Gestante,Metapneumovírus,NA,3
+UPA Sarandi,Fatores de risco,Gestante,Rinovírus,NA,20
+UPA Sarandi,Fatores de risco,Gestante,SARS-CoV-2,0,6
+UPA Sarandi,Fatores de risco,Gestante,Todos,NA,106
+UPA Sarandi,Fatores de risco,Gestante,VSR,NA,2
+UPA Zona Sul,Fatores de risco,Gestante,Influenza A,0,9
+UPA Zona Sul,Fatores de risco,Gestante,Influenza B,NA,13
+UPA Zona Sul,Fatores de risco,Gestante,Metapneumovírus,0,5
+UPA Zona Sul,Fatores de risco,Gestante,Rinovírus,NA,27
+UPA Zona Sul,Fatores de risco,Gestante,SARS-CoV-2,0,8
+UPA Zona Sul,Fatores de risco,Gestante,Todos,NA,135
+UPA Zona Sul,Fatores de risco,Gestante,VSR,0,5
+UPA Sarandi,Fatores de risco,Puérpera,Adenovírus,NA,2
+UPA Sarandi,Fatores de risco,Puérpera,Influenza A,0,19
+UPA Sarandi,Fatores de risco,Puérpera,Influenza B,0,19
+UPA Sarandi,Fatores de risco,Puérpera,Metapneumovírus,0,10
+UPA Sarandi,Fatores de risco,Puérpera,Rinovírus,0,46
+UPA Sarandi,Fatores de risco,Puérpera,SARS-CoV-2,0,8
+UPA Sarandi,Fatores de risco,Puérpera,Todos,0,221
+UPA Sarandi,Fatores de risco,Puérpera,VSR,0,9
+UPA Zona Sul,Fatores de risco,Puérpera,Influenza A,0,13
+UPA Zona Sul,Fatores de risco,Puérpera,Influenza B,0,20
+UPA Zona Sul,Fatores de risco,Puérpera,Metapneumovírus,0,6
+UPA Zona Sul,Fatores de risco,Puérpera,Rinovírus,0,45
+UPA Zona Sul,Fatores de risco,Puérpera,SARS-CoV-2,NA,15
+UPA Zona Sul,Fatores de risco,Puérpera,Todos,NA,217
+UPA Zona Sul,Fatores de risco,Puérpera,VSR,0,7
+UPA Sarandi,Fatores de risco,Síndrome de Down,Adenovírus,NA,2
+UPA Sarandi,Fatores de risco,Síndrome de Down,Influenza A,0,19
+UPA Sarandi,Fatores de risco,Síndrome de Down,Influenza B,0,19
+UPA Sarandi,Fatores de risco,Síndrome de Down,Metapneumovírus,0,10
+UPA Sarandi,Fatores de risco,Síndrome de Down,Rinovírus,0,46
+UPA Sarandi,Fatores de risco,Síndrome de Down,SARS-CoV-2,0,8
+UPA Sarandi,Fatores de risco,Síndrome de Down,Todos,0,221
+UPA Sarandi,Fatores de risco,Síndrome de Down,VSR,0,9
+UPA Zona Sul,Fatores de risco,Síndrome de Down,Influenza A,0,13
+UPA Zona Sul,Fatores de risco,Síndrome de Down,Influenza B,0,20
+UPA Zona Sul,Fatores de risco,Síndrome de Down,Metapneumovírus,0,6
+UPA Zona Sul,Fatores de risco,Síndrome de Down,Rinovírus,0,45
+UPA Zona Sul,Fatores de risco,Síndrome de Down,SARS-CoV-2,NA,15
+UPA Zona Sul,Fatores de risco,Síndrome de Down,Todos,NA,217
+UPA Zona Sul,Fatores de risco,Síndrome de Down,VSR,0,7
+UPA Sarandi,Fatores de risco,Diabetes,Adenovírus,NA,2
+UPA Sarandi,Fatores de risco,Diabetes,Influenza A,NA,19
+UPA Sarandi,Fatores de risco,Diabetes,Influenza B,0,18
+UPA Sarandi,Fatores de risco,Diabetes,Metapneumovírus,NA,10
+UPA Sarandi,Fatores de risco,Diabetes,Rinovírus,NA,46
+UPA Sarandi,Fatores de risco,Diabetes,SARS-CoV-2,NA,8
+UPA Sarandi,Fatores de risco,Diabetes,Todos,15,218
+UPA Sarandi,Fatores de risco,Diabetes,VSR,0,9
+UPA Zona Sul,Fatores de risco,Diabetes,Influenza A,NA,13
+UPA Zona Sul,Fatores de risco,Diabetes,Influenza B,NA,20
+UPA Zona Sul,Fatores de risco,Diabetes,Metapneumovírus,0,6
+UPA Zona Sul,Fatores de risco,Diabetes,Rinovírus,NA,45
+UPA Zona Sul,Fatores de risco,Diabetes,SARS-CoV-2,NA,15
+UPA Zona Sul,Fatores de risco,Diabetes,Todos,22,216
+UPA Zona Sul,Fatores de risco,Diabetes,VSR,NA,7
+UPA Sarandi,Fatores de risco,Imunodepressão,Adenovírus,NA,2
+UPA Sarandi,Fatores de risco,Imunodepressão,Influenza A,0,19
+UPA Sarandi,Fatores de risco,Imunodepressão,Influenza B,0,19
+UPA Sarandi,Fatores de risco,Imunodepressão,Metapneumovírus,NA,10
+UPA Sarandi,Fatores de risco,Imunodepressão,Rinovírus,0,46
+UPA Sarandi,Fatores de risco,Imunodepressão,SARS-CoV-2,0,8
+UPA Sarandi,Fatores de risco,Imunodepressão,Todos,NA,221
+UPA Sarandi,Fatores de risco,Imunodepressão,VSR,0,9
+UPA Zona Sul,Fatores de risco,Imunodepressão,Influenza A,0,13
+UPA Zona Sul,Fatores de risco,Imunodepressão,Influenza B,0,20
+UPA Zona Sul,Fatores de risco,Imunodepressão,Metapneumovírus,0,6
+UPA Zona Sul,Fatores de risco,Imunodepressão,Rinovírus,0,45
+UPA Zona Sul,Fatores de risco,Imunodepressão,SARS-CoV-2,NA,15
+UPA Zona Sul,Fatores de risco,Imunodepressão,Todos,NA,215
+UPA Zona Sul,Fatores de risco,Imunodepressão,VSR,0,7
+UPA Sarandi,Fatores de risco,Doença cardiovascular,Adenovírus,NA,2
+UPA Sarandi,Fatores de risco,Doença cardiovascular,Influenza A,NA,19
+UPA Sarandi,Fatores de risco,Doença cardiovascular,Influenza B,NA,19
+UPA Sarandi,Fatores de risco,Doença cardiovascular,Metapneumovírus,NA,10
+UPA Sarandi,Fatores de risco,Doença cardiovascular,Rinovírus,NA,46
+UPA Sarandi,Fatores de risco,Doença cardiovascular,SARS-CoV-2,NA,8
+UPA Sarandi,Fatores de risco,Doença cardiovascular,Todos,27,221
+UPA Sarandi,Fatores de risco,Doença cardiovascular,VSR,0,9
+UPA Zona Sul,Fatores de risco,Doença cardiovascular,Influenza A,NA,13
+UPA Zona Sul,Fatores de risco,Doença cardiovascular,Influenza B,NA,20
+UPA Zona Sul,Fatores de risco,Doença cardiovascular,Metapneumovírus,NA,6
+UPA Zona Sul,Fatores de risco,Doença cardiovascular,Rinovírus,10,45
+UPA Zona Sul,Fatores de risco,Doença cardiovascular,SARS-CoV-2,NA,15
+UPA Zona Sul,Fatores de risco,Doença cardiovascular,Todos,55,217
+UPA Zona Sul,Fatores de risco,Doença cardiovascular,VSR,NA,7
+UPA Sarandi,Fatores de risco,Doença hepática,Adenovírus,NA,2
+UPA Sarandi,Fatores de risco,Doença hepática,Influenza A,0,19
+UPA Sarandi,Fatores de risco,Doença hepática,Influenza B,0,19
+UPA Sarandi,Fatores de risco,Doença hepática,Metapneumovírus,NA,10
+UPA Sarandi,Fatores de risco,Doença hepática,Rinovírus,0,46
+UPA Sarandi,Fatores de risco,Doença hepática,SARS-CoV-2,0,8
+UPA Sarandi,Fatores de risco,Doença hepática,Todos,NA,221
+UPA Sarandi,Fatores de risco,Doença hepática,VSR,NA,9
+UPA Zona Sul,Fatores de risco,Doença hepática,Influenza A,0,13
+UPA Zona Sul,Fatores de risco,Doença hepática,Influenza B,0,20
+UPA Zona Sul,Fatores de risco,Doença hepática,Metapneumovírus,0,6
+UPA Zona Sul,Fatores de risco,Doença hepática,Rinovírus,NA,45
+UPA Zona Sul,Fatores de risco,Doença hepática,SARS-CoV-2,NA,15
+UPA Zona Sul,Fatores de risco,Doença hepática,Todos,NA,217
+UPA Zona Sul,Fatores de risco,Doença hepática,VSR,0,7
+UPA Sarandi,Fatores de risco,Doença neurológica,Adenovírus,NA,2
+UPA Sarandi,Fatores de risco,Doença neurológica,Influenza A,0,19
+UPA Sarandi,Fatores de risco,Doença neurológica,Influenza B,0,19
+UPA Sarandi,Fatores de risco,Doença neurológica,Metapneumovírus,NA,10
+UPA Sarandi,Fatores de risco,Doença neurológica,Rinovírus,0,46
+UPA Sarandi,Fatores de risco,Doença neurológica,SARS-CoV-2,0,8
+UPA Sarandi,Fatores de risco,Doença neurológica,Todos,5,221
+UPA Sarandi,Fatores de risco,Doença neurológica,VSR,0,9
+UPA Zona Sul,Fatores de risco,Doença neurológica,Influenza A,0,13
+UPA Zona Sul,Fatores de risco,Doença neurológica,Influenza B,0,20
+UPA Zona Sul,Fatores de risco,Doença neurológica,Metapneumovírus,0,6
+UPA Zona Sul,Fatores de risco,Doença neurológica,Rinovírus,NA,45
+UPA Zona Sul,Fatores de risco,Doença neurológica,SARS-CoV-2,NA,15
+UPA Zona Sul,Fatores de risco,Doença neurológica,Todos,NA,217
+UPA Zona Sul,Fatores de risco,Doença neurológica,VSR,0,7
+UPA Sarandi,Fatores de risco,Doença renal,Adenovírus,NA,2
+UPA Sarandi,Fatores de risco,Doença renal,Influenza A,0,19
+UPA Sarandi,Fatores de risco,Doença renal,Influenza B,0,19
+UPA Sarandi,Fatores de risco,Doença renal,Metapneumovírus,0,10
+UPA Sarandi,Fatores de risco,Doença renal,Rinovírus,0,46
+UPA Sarandi,Fatores de risco,Doença renal,SARS-CoV-2,0,8
+UPA Sarandi,Fatores de risco,Doença renal,Todos,NA,220
+UPA Sarandi,Fatores de risco,Doença renal,VSR,0,9
+UPA Zona Sul,Fatores de risco,Doença renal,Influenza A,0,13
+UPA Zona Sul,Fatores de risco,Doença renal,Influenza B,0,20
+UPA Zona Sul,Fatores de risco,Doença renal,Metapneumovírus,0,6
+UPA Zona Sul,Fatores de risco,Doença renal,Rinovírus,NA,45
+UPA Zona Sul,Fatores de risco,Doença renal,SARS-CoV-2,NA,15
+UPA Zona Sul,Fatores de risco,Doença renal,Todos,NA,216
+UPA Zona Sul,Fatores de risco,Doença renal,VSR,0,7
+UPA Sarandi,Fatores de risco,Pneumopatia,Adenovírus,NA,2
+UPA Sarandi,Fatores de risco,Pneumopatia,Influenza A,0,19
+UPA Sarandi,Fatores de risco,Pneumopatia,Influenza B,0,19
+UPA Sarandi,Fatores de risco,Pneumopatia,Metapneumovírus,0,10
+UPA Sarandi,Fatores de risco,Pneumopatia,Rinovírus,NA,46
+UPA Sarandi,Fatores de risco,Pneumopatia,SARS-CoV-2,0,8
+UPA Sarandi,Fatores de risco,Pneumopatia,Todos,7,221
+UPA Sarandi,Fatores de risco,Pneumopatia,VSR,0,9
+UPA Zona Sul,Fatores de risco,Pneumopatia,Influenza A,0,13
+UPA Zona Sul,Fatores de risco,Pneumopatia,Influenza B,NA,20
+UPA Zona Sul,Fatores de risco,Pneumopatia,Metapneumovírus,0,6
+UPA Zona Sul,Fatores de risco,Pneumopatia,Rinovírus,5,45
+UPA Zona Sul,Fatores de risco,Pneumopatia,SARS-CoV-2,NA,15
+UPA Zona Sul,Fatores de risco,Pneumopatia,Todos,14,217
+UPA Zona Sul,Fatores de risco,Pneumopatia,VSR,0,7
+UPA Sarandi,Fatores de risco,Obesidade,Adenovírus,NA,2
+UPA Sarandi,Fatores de risco,Obesidade,Influenza A,NA,19
+UPA Sarandi,Fatores de risco,Obesidade,Influenza B,0,19
+UPA Sarandi,Fatores de risco,Obesidade,Metapneumovírus,0,10
+UPA Sarandi,Fatores de risco,Obesidade,Rinovírus,0,46
+UPA Sarandi,Fatores de risco,Obesidade,SARS-CoV-2,0,8
+UPA Sarandi,Fatores de risco,Obesidade,Todos,5,221
+UPA Sarandi,Fatores de risco,Obesidade,VSR,0,9
+UPA Zona Sul,Fatores de risco,Obesidade,Influenza A,0,13
+UPA Zona Sul,Fatores de risco,Obesidade,Influenza B,0,20
+UPA Zona Sul,Fatores de risco,Obesidade,Metapneumovírus,0,6
+UPA Zona Sul,Fatores de risco,Obesidade,Rinovírus,NA,45
+UPA Zona Sul,Fatores de risco,Obesidade,SARS-CoV-2,NA,15
+UPA Zona Sul,Fatores de risco,Obesidade,Todos,10,217
+UPA Zona Sul,Fatores de risco,Obesidade,VSR,0,7
+UPA Sarandi,Fatores de risco,Doença hematológica,Adenovírus,NA,2
+UPA Sarandi,Fatores de risco,Doença hematológica,Influenza A,0,19
+UPA Sarandi,Fatores de risco,Doença hematológica,Influenza B,0,19
+UPA Sarandi,Fatores de risco,Doença hematológica,Metapneumovírus,NA,10
+UPA Sarandi,Fatores de risco,Doença hematológica,Rinovírus,0,46
+UPA Sarandi,Fatores de risco,Doença hematológica,SARS-CoV-2,0,8
+UPA Sarandi,Fatores de risco,Doença hematológica,Todos,NA,220
+UPA Sarandi,Fatores de risco,Doença hematológica,VSR,0,9
+UPA Zona Sul,Fatores de risco,Doença hematológica,Influenza A,0,13
+UPA Zona Sul,Fatores de risco,Doença hematológica,Influenza B,0,20
+UPA Zona Sul,Fatores de risco,Doença hematológica,Metapneumovírus,0,6
+UPA Zona Sul,Fatores de risco,Doença hematológica,Rinovírus,0,45
+UPA Zona Sul,Fatores de risco,Doença hematológica,SARS-CoV-2,NA,15
+UPA Zona Sul,Fatores de risco,Doença hematológica,Todos,NA,217
+UPA Zona Sul,Fatores de risco,Doença hematológica,VSR,0,7
+UPA Sarandi,Fatores de risco,Asma,Adenovírus,NA,2
+UPA Sarandi,Fatores de risco,Asma,Influenza A,NA,19
+UPA Sarandi,Fatores de risco,Asma,Influenza B,0,19
+UPA Sarandi,Fatores de risco,Asma,Metapneumovírus,NA,10
+UPA Sarandi,Fatores de risco,Asma,Rinovírus,NA,46
+UPA Sarandi,Fatores de risco,Asma,SARS-CoV-2,0,8
+UPA Sarandi,Fatores de risco,Asma,Todos,18,219
+UPA Sarandi,Fatores de risco,Asma,VSR,0,8
+UPA Zona Sul,Fatores de risco,Asma,Influenza A,NA,13
+UPA Zona Sul,Fatores de risco,Asma,Influenza B,0,20
+UPA Zona Sul,Fatores de risco,Asma,Metapneumovírus,NA,6
+UPA Zona Sul,Fatores de risco,Asma,Rinovírus,NA,45
+UPA Zona Sul,Fatores de risco,Asma,SARS-CoV-2,NA,15
+UPA Zona Sul,Fatores de risco,Asma,Todos,18,215
+UPA Zona Sul,Fatores de risco,Asma,VSR,0,7
+UPA Sarandi,Fatores de risco,Tabagismo,Adenovírus,NA,2
+UPA Sarandi,Fatores de risco,Tabagismo,Influenza A,0,19
+UPA Sarandi,Fatores de risco,Tabagismo,Influenza B,0,19
+UPA Sarandi,Fatores de risco,Tabagismo,Metapneumovírus,NA,10
+UPA Sarandi,Fatores de risco,Tabagismo,Rinovírus,NA,46
+UPA Sarandi,Fatores de risco,Tabagismo,SARS-CoV-2,0,8
+UPA Sarandi,Fatores de risco,Tabagismo,Todos,10,220
+UPA Sarandi,Fatores de risco,Tabagismo,VSR,NA,9
+UPA Zona Sul,Fatores de risco,Tabagismo,Influenza A,NA,13
+UPA Zona Sul,Fatores de risco,Tabagismo,Influenza B,NA,20
+UPA Zona Sul,Fatores de risco,Tabagismo,Metapneumovírus,0,6
+UPA Zona Sul,Fatores de risco,Tabagismo,Rinovírus,NA,45
+UPA Zona Sul,Fatores de risco,Tabagismo,SARS-CoV-2,NA,15
+UPA Zona Sul,Fatores de risco,Tabagismo,Todos,22,217
+UPA Zona Sul,Fatores de risco,Tabagismo,VSR,NA,7
+UPA Sarandi,Sintomas,Febre,Adenovírus,NA,2
+UPA Sarandi,Sintomas,Febre,Influenza A,NA,19
+UPA Sarandi,Sintomas,Febre,Influenza B,NA,19
+UPA Sarandi,Sintomas,Febre,Metapneumovírus,NA,10
+UPA Sarandi,Sintomas,Febre,Rinovírus,41,46
+UPA Sarandi,Sintomas,Febre,SARS-CoV-2,8,8
+UPA Sarandi,Sintomas,Febre,Todos,193,221
+UPA Sarandi,Sintomas,Febre,VSR,9,9
+UPA Zona Sul,Sintomas,Febre,Influenza A,13,13
+UPA Zona Sul,Sintomas,Febre,Influenza B,20,20
+UPA Zona Sul,Sintomas,Febre,Metapneumovírus,6,6
+UPA Zona Sul,Sintomas,Febre,Rinovírus,NA,45
+UPA Zona Sul,Sintomas,Febre,SARS-CoV-2,15,15
+UPA Zona Sul,Sintomas,Febre,Todos,NA,217
+UPA Zona Sul,Sintomas,Febre,VSR,7,7
+UPA Sarandi,Sintomas,Tosse,Adenovírus,NA,2
+UPA Sarandi,Sintomas,Tosse,Influenza A,NA,19
+UPA Sarandi,Sintomas,Tosse,Influenza B,19,19
+UPA Sarandi,Sintomas,Tosse,Metapneumovírus,10,10
+UPA Sarandi,Sintomas,Tosse,Rinovírus,NA,46
+UPA Sarandi,Sintomas,Tosse,SARS-CoV-2,NA,8
+UPA Sarandi,Sintomas,Tosse,Todos,210,221
+UPA Sarandi,Sintomas,Tosse,VSR,9,9
+UPA Zona Sul,Sintomas,Tosse,Influenza A,13,13
+UPA Zona Sul,Sintomas,Tosse,Influenza B,NA,20
+UPA Zona Sul,Sintomas,Tosse,Metapneumovírus,6,6
+UPA Zona Sul,Sintomas,Tosse,Rinovírus,NA,45
+UPA Zona Sul,Sintomas,Tosse,SARS-CoV-2,NA,15
+UPA Zona Sul,Sintomas,Tosse,Todos,210,217
+UPA Zona Sul,Sintomas,Tosse,VSR,7,7
+UPA Sarandi,Sintomas,Dor de garganta,Adenovírus,NA,2
+UPA Sarandi,Sintomas,Dor de garganta,Influenza A,NA,19
+UPA Sarandi,Sintomas,Dor de garganta,Influenza B,NA,19
+UPA Sarandi,Sintomas,Dor de garganta,Metapneumovírus,NA,10
+UPA Sarandi,Sintomas,Dor de garganta,Rinovírus,33,46
+UPA Sarandi,Sintomas,Dor de garganta,SARS-CoV-2,NA,8
+UPA Sarandi,Sintomas,Dor de garganta,Todos,165,221
+UPA Sarandi,Sintomas,Dor de garganta,VSR,NA,9
+UPA Zona Sul,Sintomas,Dor de garganta,Influenza A,5,13
+UPA Zona Sul,Sintomas,Dor de garganta,Influenza B,9,20
+UPA Zona Sul,Sintomas,Dor de garganta,Metapneumovírus,NA,6
+UPA Zona Sul,Sintomas,Dor de garganta,Rinovírus,22,45
+UPA Zona Sul,Sintomas,Dor de garganta,SARS-CoV-2,9,15
+UPA Zona Sul,Sintomas,Dor de garganta,Todos,103,217
+UPA Zona Sul,Sintomas,Dor de garganta,VSR,NA,7
+UPA Sarandi,Sintomas,Outros sintomas,Adenovírus,NA,2
+UPA Sarandi,Sintomas,Outros sintomas,Influenza A,8,19
+UPA Sarandi,Sintomas,Outros sintomas,Influenza B,NA,19
+UPA Sarandi,Sintomas,Outros sintomas,Metapneumovírus,NA,10
+UPA Sarandi,Sintomas,Outros sintomas,Rinovírus,16,46
+UPA Sarandi,Sintomas,Outros sintomas,SARS-CoV-2,NA,8
+UPA Sarandi,Sintomas,Outros sintomas,Todos,72,221
+UPA Sarandi,Sintomas,Outros sintomas,VSR,NA,9
+UPA Zona Sul,Sintomas,Outros sintomas,Influenza A,13,13
+UPA Zona Sul,Sintomas,Outros sintomas,Influenza B,NA,20
+UPA Zona Sul,Sintomas,Outros sintomas,Metapneumovírus,6,6
+UPA Zona Sul,Sintomas,Outros sintomas,Rinovírus,45,45
+UPA Zona Sul,Sintomas,Outros sintomas,SARS-CoV-2,NA,15
+UPA Zona Sul,Sintomas,Outros sintomas,Todos,209,217
+UPA Zona Sul,Sintomas,Outros sintomas,VSR,7,7
+UPA Sarandi,"Vacina, antiviral e exposição",Vacina contra influenza,Adenovírus,NA,2
+UPA Sarandi,"Vacina, antiviral e exposição",Vacina contra influenza,Influenza A,5,19
+UPA Sarandi,"Vacina, antiviral e exposição",Vacina contra influenza,Influenza B,NA,19
+UPA Sarandi,"Vacina, antiviral e exposição",Vacina contra influenza,Metapneumovírus,NA,9
+UPA Sarandi,"Vacina, antiviral e exposição",Vacina contra influenza,Rinovírus,20,46
+UPA Sarandi,"Vacina, antiviral e exposição",Vacina contra influenza,SARS-CoV-2,NA,8
+UPA Sarandi,"Vacina, antiviral e exposição",Vacina contra influenza,Todos,76,218
+UPA Sarandi,"Vacina, antiviral e exposição",Vacina contra influenza,VSR,NA,9
+UPA Zona Sul,"Vacina, antiviral e exposição",Vacina contra influenza,Influenza A,NA,13
+UPA Zona Sul,"Vacina, antiviral e exposição",Vacina contra influenza,Influenza B,5,20
+UPA Zona Sul,"Vacina, antiviral e exposição",Vacina contra influenza,Metapneumovírus,NA,6
+UPA Zona Sul,"Vacina, antiviral e exposição",Vacina contra influenza,Rinovírus,17,45
+UPA Zona Sul,"Vacina, antiviral e exposição",Vacina contra influenza,SARS-CoV-2,NA,15
+UPA Zona Sul,"Vacina, antiviral e exposição",Vacina contra influenza,Todos,77,217
+UPA Zona Sul,"Vacina, antiviral e exposição",Vacina contra influenza,VSR,NA,7
+UPA Sarandi,"Vacina, antiviral e exposição",Uso de antiviral,Adenovírus,NA,2
+UPA Sarandi,"Vacina, antiviral e exposição",Uso de antiviral,Influenza A,0,19
+UPA Sarandi,"Vacina, antiviral e exposição",Uso de antiviral,Influenza B,0,19
+UPA Sarandi,"Vacina, antiviral e exposição",Uso de antiviral,Metapneumovírus,0,10
+UPA Sarandi,"Vacina, antiviral e exposição",Uso de antiviral,Rinovírus,0,46
+UPA Sarandi,"Vacina, antiviral e exposição",Uso de antiviral,SARS-CoV-2,0,8
+UPA Sarandi,"Vacina, antiviral e exposição",Uso de antiviral,Todos,0,221
+UPA Sarandi,"Vacina, antiviral e exposição",Uso de antiviral,VSR,0,9
+UPA Zona Sul,"Vacina, antiviral e exposição",Uso de antiviral,Influenza A,0,13
+UPA Zona Sul,"Vacina, antiviral e exposição",Uso de antiviral,Influenza B,0,20
+UPA Zona Sul,"Vacina, antiviral e exposição",Uso de antiviral,Metapneumovírus,0,5
+UPA Zona Sul,"Vacina, antiviral e exposição",Uso de antiviral,Rinovírus,0,44
+UPA Zona Sul,"Vacina, antiviral e exposição",Uso de antiviral,SARS-CoV-2,0,13
+UPA Zona Sul,"Vacina, antiviral e exposição",Uso de antiviral,Todos,NA,200
+UPA Zona Sul,"Vacina, antiviral e exposição",Uso de antiviral,VSR,0,7
+UPA Sarandi,"Vacina, antiviral e exposição","Contato com aves, suínos ou outros animais",Adenovírus,NA,2
+UPA Sarandi,"Vacina, antiviral e exposição","Contato com aves, suínos ou outros animais",Influenza A,0,19
+UPA Sarandi,"Vacina, antiviral e exposição","Contato com aves, suínos ou outros animais",Influenza B,0,19
+UPA Sarandi,"Vacina, antiviral e exposição","Contato com aves, suínos ou outros animais",Metapneumovírus,0,10
+UPA Sarandi,"Vacina, antiviral e exposição","Contato com aves, suínos ou outros animais",Rinovírus,0,46
+UPA Sarandi,"Vacina, antiviral e exposição","Contato com aves, suínos ou outros animais",SARS-CoV-2,0,8
+UPA Sarandi,"Vacina, antiviral e exposição","Contato com aves, suínos ou outros animais",Todos,0,221
+UPA Sarandi,"Vacina, antiviral e exposição","Contato com aves, suínos ou outros animais",VSR,0,9
+UPA Zona Sul,"Vacina, antiviral e exposição","Contato com aves, suínos ou outros animais",Influenza A,0,13
+UPA Zona Sul,"Vacina, antiviral e exposição","Contato com aves, suínos ou outros animais",Influenza B,0,20
+UPA Zona Sul,"Vacina, antiviral e exposição","Contato com aves, suínos ou outros animais",Metapneumovírus,0,6
+UPA Zona Sul,"Vacina, antiviral e exposição","Contato com aves, suínos ou outros animais",Rinovírus,0,43
+UPA Zona Sul,"Vacina, antiviral e exposição","Contato com aves, suínos ou outros animais",SARS-CoV-2,0,15
+UPA Zona Sul,"Vacina, antiviral e exposição","Contato com aves, suínos ou outros animais",Todos,0,214
+UPA Zona Sul,"Vacina, antiviral e exposição","Contato com aves, suínos ou outros animais",VSR,0,7

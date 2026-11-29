@@ -10,6 +10,8 @@ Rscript script_indicadores_sg.R
 
 echo ">>> 2/4 - Preparando dados agregados (preparar_dados_agregados.R)..."
 Rscript preparar_dados_agregados.R
+echo ">>> 2b - Agregados de caracterização (preparar_caracterizacao.R)..."
+Rscript preparar_caracterizacao.R
 
 echo ">>> 3/4 - Gerando sentinela.qmd (criar_dashboard_sentinela.R)..."
 Rscript criar_dashboard_sentinela.R
