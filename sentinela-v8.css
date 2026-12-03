@@ -38,7 +38,7 @@ body{margin:0;background:#F4F6F7;font-family:Inter,system-ui,sans-serif;color:#1
 .sg-wrap .big.azul,.sg-wrap .mid.azul,.sg-wrap b.azul{color:#1B3A5C}
 .sg-wrap .big.roxo,.sg-wrap .mid.roxo,.sg-wrap b.roxo{color:#4A3A78}
 .sg-wrap .big.vermelho,.sg-wrap .mid.vermelho,.sg-wrap b.vermelho{color:#8A2E22}
-.sg-wrap .sg-hd,.sg-wrap .sg-hd p{color:#fff}
+.sg-wrap .sg-hd,.sg-wrap .sg-hd *{color:#fff !important}
 .sg-body.verde .lbl,.sg-body.azul .lbl,.sg-body.roxo .lbl{color:#33444C}
 .sg-body.vermelho .lbl{color:#5E1F17}
 .sg-tb{width:100%;border-collapse:collapse;font-size:15px}

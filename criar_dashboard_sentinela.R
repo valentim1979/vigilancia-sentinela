@@ -18,7 +18,7 @@
 
 UNIDADES   <- c("UPA Zona Sul", "UPA Sarandi")
 ARQUIVO_QMD <- "sentinela.qmd"
-ARQUIVO_CSS <- "sentinela.css"
+ARQUIVO_CSS <- "sentinela-v8.css"  # nome versionado: evita CSS antigo preso no cache do navegador
 PASTA_DADOS <- "dados_agregados"
 RENDERIZAR  <- FALSE
 
@@ -155,7 +155,7 @@ body{margin:0;background:#F4F6F7;font-family:Inter,system-ui,sans-serif;color:#1
 .sg-wrap .big.azul,.sg-wrap .mid.azul,.sg-wrap b.azul{color:#1B3A5C}
 .sg-wrap .big.roxo,.sg-wrap .mid.roxo,.sg-wrap b.roxo{color:#4A3A78}
 .sg-wrap .big.vermelho,.sg-wrap .mid.vermelho,.sg-wrap b.vermelho{color:#8A2E22}
-.sg-wrap .sg-hd,.sg-wrap .sg-hd p{color:#fff}
+.sg-wrap .sg-hd,.sg-wrap .sg-hd *{color:#fff !important}
 .sg-body.verde .lbl,.sg-body.azul .lbl,.sg-body.roxo .lbl{color:#33444C}
 .sg-body.vermelho .lbl{color:#5E1F17}
 .sg-tb{width:100%;border-collapse:collapse;font-size:15px}
@@ -187,7 +187,7 @@ lang: pt
 format:
   html:
     page-layout: custom
-    css: sentinela.css
+    css: sentinela-v8.css
     toc: false
     code-tools: false
 execute:
@@ -626,17 +626,23 @@ emit(card("Circulação viral | Últimas 4 semanas epidemiológicas", "verde",
 
 ::::: {.sg-card}
 ::: {.sg-hd .azul}
-Vírus identificados por semana epidemiológica
+Evolução dos 4 vírus mais frequentes por semana epidemiológica
 :::
 ::: {.sg-body}
 ```{r}
 #| fig-width: 14
 #| fig-height: 6
 #| out-width: "100%"
-vse_c |> mutate(se = fator_se(se)) |>
-  ggplot(aes(se, n, fill = virus)) +
-  geom_col(width = 0.8) + facet_wrap(~unidade, ncol = 1) +
-  scale_fill_manual(values = cores_virus(vse_c$virus), name = NULL) +
+top4 <- vse_c |> group_by(virus) |> summarise(t = sum(n), .groups = "drop") |>
+  slice_max(t, n = 4, with_ties = FALSE) |> pull(virus)
+vse_c |> filter(virus %in% top4) |> mutate(se = fator_se(se)) |>
+  ggplot(aes(se, n, colour = virus, group = virus)) +
+  geom_line(linewidth = 1.1) +
+  geom_point(size = 1.8) +
+  facet_wrap(~unidade, ncol = 1) +
+  scale_colour_manual(values = cores_virus(top4), name = NULL) +
+  esc_x +
+  expand_limits(y = 0) +
   labs(x = "Semana epidemiológica", y = "Vírus identificados") + tema_g
 ```
 :::

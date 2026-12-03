@@ -4,7 +4,7 @@ lang: pt
 format:
   html:
     page-layout: custom
-    css: sentinela.css
+    css: sentinela-v8.css
     toc: false
     code-tools: false
 execute:
@@ -514,17 +514,23 @@ emit(card("Circulação viral | Últimas 4 semanas epidemiológicas", "verde",
 
 ::::: {.sg-card}
 ::: {.sg-hd .azul}
-Vírus identificados por semana epidemiológica
+Evolução dos 4 vírus mais frequentes por semana epidemiológica
 :::
 ::: {.sg-body}
 ```{r}
 #| fig-width: 14
 #| fig-height: 6
 #| out-width: "100%"
-vse_c |> mutate(se = fator_se(se)) |>
-  ggplot(aes(se, n, fill = virus)) +
-  geom_col(width = 0.8) + facet_wrap(~unidade, ncol = 1) +
-  scale_fill_manual(values = cores_virus(vse_c$virus), name = NULL) +
+top4 <- vse_c |> group_by(virus) |> summarise(t = sum(n), .groups = "drop") |>
+  slice_max(t, n = 4, with_ties = FALSE) |> pull(virus)
+vse_c |> filter(virus %in% top4) |> mutate(se = fator_se(se)) |>
+  ggplot(aes(se, n, colour = virus, group = virus)) +
+  geom_line(linewidth = 1.1) +
+  geom_point(size = 1.8) +
+  facet_wrap(~unidade, ncol = 1) +
+  scale_colour_manual(values = cores_virus(top4), name = NULL) +
+  esc_x +
+  expand_limits(y = 0) +
   labs(x = "Semana epidemiológica", y = "Vírus identificados") + tema_g
 ```
 :::
